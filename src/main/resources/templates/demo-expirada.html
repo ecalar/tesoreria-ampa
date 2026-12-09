@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Demo expirada - Tesorería AMPA</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.3/font/bootstrap-icons.css}">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+            min-height: 100vh;
+        }
+        .expirada-card {
+            border: none;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+        .expirada-icon {
+            font-size: 4rem;
+            color: #dc3545;
+            display: block;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="card expirada-card" style="width: 500px;">
+        <div class="card-body p-4 text-center">
+            <i class="bi bi-clock-history expirada-icon"></i>
+            <h3 class="mb-3">Demo expirada</h3>
+            <p class="text-muted">
+                El periodo de prueba de 7 días ha finalizado.
+            </p>
+            <p class="mb-4">
+                Si quieres seguir usando <strong>Tesorería AMPA</strong>, contacta con el desarrollador
+                para adquirir la versión completa.
+            </p>
+            <p class="text-muted small mb-0">
+                Los datos introducidos durante la demo se conservan y estarán disponibles
+                al activar la versión completa.
+            </p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

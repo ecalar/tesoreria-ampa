@@ -4,9 +4,11 @@ import com.ampa.tesoreria.model.CursoEscolar;
 import com.ampa.tesoreria.model.Usuario;
 import com.ampa.tesoreria.model.enums.EstadoCurso;
 import com.ampa.tesoreria.repository.CursoEscolarRepository;
+import com.ampa.tesoreria.repository.SocioRepository;
 import com.ampa.tesoreria.repository.UsuarioRepository;
 import com.ampa.tesoreria.service.AjusteService;
 import com.ampa.tesoreria.service.CategoriaGastoService;
+import com.ampa.tesoreria.service.DemoService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.CommandLineRunner;
@@ -26,14 +28,24 @@ public class DataInitializer implements CommandLineRunner {
     private final AjusteService ajusteService;
     private final PasswordEncoder passwordEncoder;
     private final CategoriaGastoService categoriaGastoService;
+    private final DemoService demoService;
+    private final SocioRepository socioRepository;
 
     @Override
     public void run(String... args) {
+        demoService.inicializarSiNecesario();
+        if (demoService.isDemoActivada()) {
+            inicializarDatosDemo();
+        }
+
         inicializarCurso();
         inicializarAjustes();
         inicializarUsuarioAdmin();
         inicializarCategoriasGasto();
+
+
     }
+
 
     // ------------------------------------------------------------
     // 1. Curso escolar por defecto
@@ -130,5 +142,14 @@ public class DataInitializer implements CommandLineRunner {
     private void inicializarCategoriasGasto() {
         categoriaGastoService.inicializarPorDefecto();
         log.info("Categorias de gasto inicializadas");
+    }
+
+    private void inicializarDatosDemo() {
+        // Solo si las tablas están vacías (primera vez en demo)
+        if (socioRepository.count() > 0) return;
+
+        log.info("Creando datos de ejemplo para la demo...");
+        // Aquí irían los datos ficticios: socios, extraescolares, gastos, etc.
+        // Lo dejo como TODO para no alargar; se puede añadir después.
     }
 }

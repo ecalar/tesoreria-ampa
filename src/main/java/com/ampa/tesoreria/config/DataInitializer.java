@@ -125,12 +125,12 @@ public class DataInitializer implements CommandLineRunner {
         if (usuarioRepository.count() == 0) {
             Usuario admin = Usuario.builder()
                     .username("admin")
-                    .password(passwordEncoder.encode("ampa2024"))
+                    .password(passwordEncoder.encode("admin"))
                     .activo(true)
                     .build();
             usuarioRepository.save(admin);
             log.warn("========================================================");
-            log.warn(" Usuario admin creado con password: ampa2024");
+            log.warn(" Usuario admin creado con password: admin");
             log.warn(" CAMBIA LA CONTRASENA EN EL PRIMER ACCESO DESDE AJUSTES");
             log.warn("========================================================");
         } else {

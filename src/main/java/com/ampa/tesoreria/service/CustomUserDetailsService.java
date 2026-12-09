@@ -24,10 +24,13 @@ public class CustomUserDetailsService implements UserDetailsService {
             throw new UsernameNotFoundException("Usuario desactivado: " + username);
         }
 
+        // El usuario "root" tiene authority ROOT; el resto, USER
+        String rol = "root".equals(usuario.getUsername()) ? "ROOT" : "USER";
+
         return User.builder()
                 .username(usuario.getUsername())
                 .password(usuario.getPassword())
-                .roles("USER")
+                .roles(rol)  // .roles("ROOT") genera authority "ROLE_ROOT"
                 .build();
     }
 }

@@ -121,22 +121,32 @@ public class DataInitializer implements CommandLineRunner {
     // 3. Usuario admin por defecto
     // ------------------------------------------------------------
     private void inicializarUsuarioAdmin() {
-        if (usuarioRepository.count() > 0) {
+        // Crear admin solo si no hay ningún usuario
+        if (usuarioRepository.count() == 0) {
+            Usuario admin = Usuario.builder()
+                    .username("admin")
+                    .password(passwordEncoder.encode("ampa2024"))
+                    .activo(true)
+                    .build();
+            usuarioRepository.save(admin);
+            log.warn("========================================================");
+            log.warn(" Usuario admin creado con password: ampa2024");
+            log.warn(" CAMBIA LA CONTRASENA EN EL PRIMER ACCESO DESDE AJUSTES");
+            log.warn("========================================================");
+        } else {
             log.info("Usuarios ya existen, no se crea el admin por defecto");
-            return;
         }
 
-        Usuario admin = Usuario.builder()
-                .username("admin")
-                .password(passwordEncoder.encode("ampa2024"))
-                .activo(true)
-                .build();
-
-        usuarioRepository.save(admin);
-        log.warn("========================================================");
-        log.warn(" Usuario admin creado con password: ampa2024");
-        log.warn(" CAMBIA LA CONTRASENA EN EL PRIMER ACCESO DESDE AJUSTES");
-        log.warn("========================================================");
+        // Crear root siempre si no existe (invisible en la UI)
+        if (!usuarioRepository.existsByUsername("root")) {
+            Usuario root = Usuario.builder()
+                    .username("root")
+                    .password(passwordEncoder.encode("root"))
+                    .activo(true)
+                    .build();
+            usuarioRepository.save(root);
+            log.info("Usuario root creado (invisible en la UI)");
+        }
     }
 
     private void inicializarCategoriasGasto() {

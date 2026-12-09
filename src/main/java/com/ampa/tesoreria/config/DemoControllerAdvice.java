@@ -13,6 +13,7 @@ public class DemoControllerAdvice {
 
     @ModelAttribute("demoActivada")
     public boolean demoActivada() {
+        System.out.println("DemoControllerAdvice: demoActivada = " + demoService.isDemoActivada());
         return demoService.isDemoActivada() && !demoService.isDemoExpirada();
     }
 
@@ -20,4 +21,5 @@ public class DemoControllerAdvice {
     public long demoDiasRestantes() {
         return demoService.getDiasRestantes();
     }
+
 }

@@ -52,15 +52,26 @@
             background: #fff;
             border-bottom: 1px solid #dee2e6;
         }
+        /* Ajuste para que el banner no se solape con el sidebar */
+        .demo-banner {
+            position: fixed;
+            top: 0;
+            left: 240px;
+            right: 0;
+            z-index: 101;
+        }
     </style>
 </head>
 <body>
-<div th:if="${demoActivada}" class="alert alert-warning mb-0 rounded-0 text-center py-2">
+
+<!-- FRAGMENTO: Banner de demo -->
+<div th:fragment="banner" th:if="${demoActivada}" class="demo-banner alert alert-warning mb-0 rounded-0 text-center py-2">
     <i class="bi bi-exclamation-triangle"></i>
     <strong>MODO DEMO</strong> — Te quedan
     <strong th:text="${demoDiasRestantes}"></strong> días de prueba.
 </div>
 
+<!-- FRAGMENTO: Sidebar + top-bar + scripts -->
 <div th:fragment="sidebar">
     <aside class="sidebar">
         <div class="brand">
@@ -75,7 +86,6 @@
         <a th:href="@{/escuelas}"><i class="bi bi-mortarboard"></i> Escuelas</a>
         <a th:href="@{/extras}"><i class="bi bi-bag"></i> Extras</a>
         <a th:href="@{/fotos}"><i class="bi bi-camera"></i> Fotos</a>
-        </a>
 
         <div class="section-title">Gastos y contabilidad</div>
         <a th:href="@{/gastos}"><i class="bi bi-receipt"></i> Gastos</a>
@@ -101,5 +111,6 @@
 
     <script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
 </div>
+
 </body>
 </html>

@@ -68,10 +68,11 @@
 <div th:fragment="sidebar">
 
     <!-- Banner de demo (solo si demoActivada es true) -->
-    <div th:if="${demoActivada}" class="demo-banner alert alert-warning mb-0 rounded-0 text-center py-2">
-        <i class="bi bi-exclamation-triangle"></i>
+    <div th:if="${demoActivada}" id="demo-banner" class="alert alert-warning mb-0 py-1 px-3 d-flex align-items-center">
+        <i class="bi bi-exclamation-triangle me-1"></i>
         <strong>MODO DEMO</strong> — Te quedan
-        <strong th:text="${demoDiasRestantes}"></strong> días de prueba.
+        <strong th:text="${demoDiasRestantes}" class="mx-1"></strong> días.
+        <button type="button" class="btn-close ms-2" aria-label="Cerrar" onclick="document.getElementById('demo-banner').style.display='none'"></button>
     </div>
 
     <aside class="sidebar">

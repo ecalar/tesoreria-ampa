@@ -11,33 +11,42 @@
     </div>
 
     <h2 th:text="${editando} ? 'Editar escuela' : 'Nueva escuela'"></h2>
+    <p class="text-muted" th:if="${!editando}">
+        Rellena los datos de la escuela. Los campos con <span class="text-danger">*</span> son obligatorios.
+    </p>
 
     <form th:action="${editando} ? @{'/escuelas/' + ${form.id} + '/editar'} : @{/escuelas/nueva}"
           th:object="${form}" method="post" class="mt-4" style="max-width: 900px;">
 
         <div class="card mb-3">
-            <div class="card-header">Datos generales</div>
+            <div class="card-header"><i class="bi bi-info-circle"></i> Datos generales</div>
             <div class="card-body">
                 <div class="mb-3">
-                    <label class="form-label">Nombre *</label>
-                    <input type="text" th:field="*{nombre}" class="form-control" required>
+                    <label class="form-label">Nombre <span class="text-danger">*</span></label>
+                    <input type="text" th:field="*{nombre}" class="form-control" required
+                           placeholder="Ej: Escuela de verano 2025">
+                    <small class="form-text text-muted">Nombre que verán los socios al inscribirse.</small>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Descripcion</label>
-                    <textarea th:field="*{descripcion}" class="form-control" rows="2"></textarea>
+                    <label class="form-label">Descripción</label>
+                    <textarea th:field="*{descripcion}" class="form-control" rows="2"
+                              placeholder="Ej: Actividades acuáticas y deportivas en julio"></textarea>
+                    <small class="form-text text-muted">Breve descripción de la escuela (opcional).</small>
                 </div>
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label class="form-label">Fecha inicio *</label>
+                        <label class="form-label">Fecha inicio <span class="text-danger">*</span></label>
                         <input type="date" th:field="*{fechaInicio}" class="form-control" required>
+                        <small class="form-text text-muted">Primer día de la escuela.</small>
                     </div>
                     <div class="col-md-6 mb-3">
-                        <label class="form-label">Fecha fin *</label>
+                        <label class="form-label">Fecha fin <span class="text-danger">*</span></label>
                         <input type="date" th:field="*{fechaFin}" class="form-control" required>
+                        <small class="form-text text-muted">Último día de la escuela.</small>
                     </div>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label d-block">Dias de la semana</label>
+                    <label class="form-label d-block">Días de la semana</label>
                     <div class="form-check form-check-inline">
                         <input type="checkbox" th:field="*{diasSeleccionados}" value="L" class="form-check-input" id="dL">
                         <label class="form-check-label" for="dL">Lunes</label>
@@ -48,7 +57,7 @@
                     </div>
                     <div class="form-check form-check-inline">
                         <input type="checkbox" th:field="*{diasSeleccionados}" value="X" class="form-check-input" id="dX">
-                        <label class="form-check-label" for="dX">Miercoles</label>
+                        <label class="form-check-label" for="dX">Miércoles</label>
                     </div>
                     <div class="form-check form-check-inline">
                         <input type="checkbox" th:field="*{diasSeleccionados}" value="J" class="form-check-input" id="dJ">
@@ -58,46 +67,61 @@
                         <input type="checkbox" th:field="*{diasSeleccionados}" value="V" class="form-check-input" id="dV">
                         <label class="form-check-label" for="dV">Viernes</label>
                     </div>
+                    <small class="form-text text-muted d-block">Marca los días en los que se imparte la escuela.</small>
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Horario</label>
                     <input type="text" th:field="*{horario}" class="form-control" placeholder="Ej: 9:00-14:00">
+                    <small class="form-text text-muted">Horario general de la escuela (opcional).</small>
                 </div>
             </div>
         </div>
 
         <div class="card mb-3">
-            <div class="card-header">Precios y descuento</div>
+            <div class="card-header"><i class="bi bi-cash-coin"></i> Precios y descuento</div>
             <div class="card-body">
                 <div class="row">
                     <div class="col-md-3 mb-3">
-                        <label class="form-label">Precio completo *</label>
-                        <input type="number" step="0.01" th:field="*{precioMesCompleto}" class="form-control" required>
+                        <label class="form-label">Precio completo <span class="text-danger">*</span></label>
+                        <input type="number" step="0.01" th:field="*{precioMesCompleto}" class="form-control" required
+                               placeholder="0.00">
+                        <small class="form-text text-muted">Mes entero.</small>
                     </div>
                     <div class="col-md-3 mb-3">
-                        <label class="form-label">Precio medio *</label>
-                        <input type="number" step="0.01" th:field="*{precioMedioMes}" class="form-control" required>
+                        <label class="form-label">Precio medio <span class="text-danger">*</span></label>
+                        <input type="number" step="0.01" th:field="*{precioMedioMes}" class="form-control" required
+                               placeholder="0.00">
+                        <small class="form-text text-muted">Medio mes.</small>
                     </div>
                     <div class="col-md-3 mb-3">
-                        <label class="form-label">Precio por dia *</label>
-                        <input type="number" step="0.01" th:field="*{precioPorDia}" class="form-control" required>
+                        <label class="form-label">Precio por día <span class="text-danger">*</span></label>
+                        <input type="number" step="0.01" th:field="*{precioPorDia}" class="form-control" required
+                               placeholder="0.00">
+                        <small class="form-text text-muted">Por día suelto.</small>
                     </div>
                     <div class="col-md-3 mb-3">
                         <label class="form-label">Descuento socio (%)</label>
-                        <input type="number" step="0.01" th:field="*{descuentoSocioPorcentaje}" class="form-control">
+                        <input type="number" step="0.01" th:field="*{descuentoSocioPorcentaje}" class="form-control"
+                               placeholder="0">
+                        <small class="form-text text-muted">Se aplica a socios.</small>
                     </div>
                 </div>
-                <div class="form-text">
-                    En escuelas no hay fianza. Los tres precios son obligatorios porque el usuario elige
-                    modalidad al inscribir.
+                <div class="alert alert-info mb-0">
+                    <i class="bi bi-info-circle"></i>
+                    En escuelas <strong>no hay fianza</strong>. Los tres precios son obligatorios porque el usuario
+                    elige la modalidad al inscribir (completo, medio o por días).
                 </div>
             </div>
         </div>
 
-        <button type="submit" class="btn btn-primary">
-            <i class="bi bi-save"></i> <span th:text="${editando} ? 'Guardar cambios' : 'Crear escuela'"></span>
-        </button>
-        <a th:href="@{/escuelas}" class="btn btn-outline-secondary">Cancelar</a>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-save"></i> <span th:text="${editando} ? 'Guardar cambios' : 'Crear escuela'"></span>
+            </button>
+            <a th:href="@{/escuelas}" class="btn btn-outline-secondary btn-lg">
+                <i class="bi bi-x-circle"></i> Cancelar
+            </a>
+        </div>
     </form>
 </div>
 </body>

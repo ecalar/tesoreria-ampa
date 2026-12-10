@@ -15,13 +15,16 @@
     </div>
 
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 th:text="${escuela.nombre}"></h2>
+        <div>
+            <h2 class="mb-1" th:text="${escuela.nombre}"></h2>
+            <p class="text-muted mb-0">Detalle de la escuela e inscritos.</p>
+        </div>
         <div>
             <a th:href="@{'/escuelas/' + ${escuela.id} + '/editar'}" class="btn btn-outline-secondary">
                 <i class="bi bi-pencil"></i> Editar
             </a>
             <form th:action="@{'/escuelas/' + ${escuela.id} + '/borrar'}" method="post" class="d-inline"
-                  onsubmit="return confirm('Borrar esta escuela? Solo es posible si no tiene inscritos activos.');">
+                  onsubmit="return confirm('¿Borrar esta escuela? Solo es posible si no tiene inscritos activos.');">
                 <button type="submit" class="btn btn-outline-danger">
                     <i class="bi bi-trash"></i> Borrar
                 </button>
@@ -33,7 +36,7 @@
     </div>
 
     <div class="card mb-4">
-        <div class="card-header">Datos de la escuela</div>
+        <div class="card-header"><i class="bi bi-info-circle"></i> Datos de la escuela</div>
         <div class="card-body">
             <div class="row">
                 <div class="col-md-6">
@@ -44,7 +47,7 @@
                             -
                             <span th:text="${#temporals.format(escuela.fechaFin, 'dd/MM/yyyy')}"></span>
                         </dd>
-                        <dt class="col-sm-5">Dias</dt>
+                        <dt class="col-sm-5">Días</dt>
                         <dd class="col-sm-7" th:text="${escuela.diasSemana}"></dd>
                         <dt class="col-sm-5">Horario</dt>
                         <dd class="col-sm-7" th:text="${escuela.horario}"></dd>
@@ -56,7 +59,7 @@
                         <dd class="col-sm-7" th:text="${#numbers.formatDecimal(escuela.precioMesCompleto, 1, 2)} + ' EUR'"></dd>
                         <dt class="col-sm-5">Precio medio</dt>
                         <dd class="col-sm-7" th:text="${#numbers.formatDecimal(escuela.precioMedioMes, 1, 2)} + ' EUR'"></dd>
-                        <dt class="col-sm-5">Precio por dia</dt>
+                        <dt class="col-sm-5">Precio por día</dt>
                         <dd class="col-sm-7">
                             <span th:if="${escuela.precioPorDia != null}"
                                   th:text="${#numbers.formatDecimal(escuela.precioPorDia, 1, 2)} + ' EUR'"></span>
@@ -97,7 +100,7 @@
     </div>
 
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4>Inscritos</h4>
+        <h4 class="mb-0">Inscritos</h4>
         <div>
             <div class="btn-group me-2">
                 <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
@@ -125,6 +128,7 @@
                 <div class="col-md-6">
                     <label class="form-label">Buscar</label>
                     <input type="text" name="q" th:value="${q}" placeholder="Nombre o curso" class="form-control">
+                    <small class="form-text text-muted">Busca por nombre del alumno o curso.</small>
                 </div>
                 <div class="col-md-4">
                     <label class="form-label">Estado</label>
@@ -135,7 +139,9 @@
                     </select>
                 </div>
                 <div class="col-md-2">
-                    <button type="submit" class="btn btn-outline-primary w-100">Filtrar</button>
+                    <button type="submit" class="btn btn-outline-primary w-100">
+                        <i class="bi bi-search"></i> Filtrar
+                    </button>
                 </div>
             </form>
         </div>
@@ -149,10 +155,10 @@
                     <th>Alumno</th>
                     <th>Curso</th>
                     <th>Modalidad</th>
-                    <th>Dias</th>
+                    <th>Días</th>
                     <th class="text-end">Importe</th>
                     <th>Estado</th>
-                    <th></th>
+                    <th class="text-end">Acciones</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -169,13 +175,14 @@
                     <td class="text-end">
                         <a th:href="@{'/escuelas/' + ${escuela.id} + '/inscripciones/' + ${i.id}}"
                            class="btn btn-sm btn-outline-primary">
-                            <i class="bi bi-eye"></i>
+                            <i class="bi bi-eye"></i> Ver
                         </a>
                     </td>
                 </tr>
                 <tr th:if="${#lists.isEmpty(inscripciones)}">
                     <td colspan="7" class="text-center text-muted py-4">
-                        No hay inscritos que coincidan.
+                        <i class="bi bi-inbox" style="font-size: 2rem;"></i>
+                        <p class="mb-0 mt-2">No hay inscritos que coincidan con los filtros.</p>
                     </td>
                 </tr>
                 </tbody>

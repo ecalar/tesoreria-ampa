@@ -15,18 +15,27 @@
     </div>
 
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>Escuelas</h2>
-        <a th:href="@{/escuelas/nueva}" class="btn btn-primary">
+        <div>
+            <h2 class="mb-1">Escuelas</h2>
+            <p class="text-muted mb-0">Escuelas de verano, navidad y otras actividades con periodo propio.</p>
+        </div>
+        <a th:href="@{/escuelas/nueva}" class="btn btn-primary btn-lg">
             <i class="bi bi-plus-lg"></i> Nueva escuela
         </a>
     </div>
 
+    <!-- Filtros -->
     <div class="card mb-3">
+        <div class="card-header">
+            <i class="bi bi-funnel"></i> Filtrar escuelas
+        </div>
         <div class="card-body">
             <form th:action="@{/escuelas}" method="get" class="row g-2 align-items-end">
                 <div class="col-md-9">
                     <label class="form-label">Buscar por nombre</label>
-                    <input type="text" name="q" th:value="${q}" class="form-control" placeholder="Ej: Escuela de verano">
+                    <input type="text" name="q" th:value="${q}" class="form-control"
+                           placeholder="Ej: Escuela de verano">
+                    <small class="form-text text-muted">Escribe parte del nombre de la escuela.</small>
                 </div>
                 <div class="col-md-3">
                     <button type="submit" class="btn btn-outline-primary w-100">
@@ -37,6 +46,7 @@
         </div>
     </div>
 
+    <!-- Totales -->
     <div class="row mb-3">
         <div class="col-md-4">
             <div class="card bg-light">
@@ -66,19 +76,24 @@
         </div>
     </div>
 
+    <!-- Exportaciones -->
     <div class="mb-3">
         <div class="btn-group">
             <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
                 <i class="bi bi-download"></i> Exportar listado
             </button>
             <ul class="dropdown-menu">
-                <li><a class="dropdown-item" th:href="@{/escuelas/export/listado/csv(q=${q})}">CSV</a></li>
-                <li><a class="dropdown-item" th:href="@{/escuelas/export/listado/xlsx(q=${q})}">Excel</a></li>
-                <li><a class="dropdown-item" th:href="@{/escuelas/export/listado/pdf(q=${q})}">PDF</a></li>
+                <li><a class="dropdown-item" th:href="@{/escuelas/export/listado/csv(q=${q})}">
+                    <i class="bi bi-filetype-csv"></i> CSV</a></li>
+                <li><a class="dropdown-item" th:href="@{/escuelas/export/listado/xlsx(q=${q})}">
+                    <i class="bi bi-filetype-xlsx"></i> Excel</a></li>
+                <li><a class="dropdown-item" th:href="@{/escuelas/export/listado/pdf(q=${q})}">
+                    <i class="bi bi-filetype-pdf"></i> PDF</a></li>
             </ul>
         </div>
     </div>
 
+    <!-- Tabla -->
     <div class="card">
         <div class="table-responsive">
             <table class="table table-hover mb-0">
@@ -86,13 +101,13 @@
                 <tr>
                     <th>Nombre</th>
                     <th>Fechas</th>
-                    <th>Dias</th>
+                    <th>Días</th>
                     <th>Horario</th>
                     <th class="text-end">Completo</th>
                     <th class="text-end">Medio</th>
-                    <th class="text-end">Por dia</th>
+                    <th class="text-end">Por día</th>
                     <th class="text-center">Inscritos</th>
-                    <th></th>
+                    <th class="text-end">Acciones</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -120,16 +135,17 @@
                     </td>
                     <td class="text-end">
                         <a th:href="@{'/escuelas/' + ${a.id}}" class="btn btn-sm btn-outline-primary">
-                            <i class="bi bi-eye"></i>
+                            <i class="bi bi-eye"></i> Ver
                         </a>
                         <a th:href="@{'/escuelas/' + ${a.id} + '/editar'}" class="btn btn-sm btn-outline-secondary">
-                            <i class="bi bi-pencil"></i>
+                            <i class="bi bi-pencil"></i> Editar
                         </a>
                     </td>
                 </tr>
                 <tr th:if="${#lists.isEmpty(escuelas)}">
                     <td colspan="9" class="text-center text-muted py-4">
-                        No hay escuelas que coincidan.
+                        <i class="bi bi-inbox" style="font-size: 2rem;"></i>
+                        <p class="mb-0 mt-2">No hay escuelas que coincidan con los filtros.</p>
                     </td>
                 </tr>
                 </tbody>

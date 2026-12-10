@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{layout :: head('Inscripcion escuela')}"></head>
+<head th:replace="~{layout :: head('Inscripción escuela')}"></head>
 <body>
 <div th:replace="~{layout :: sidebar}"></div>
 
@@ -14,7 +14,7 @@
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
 
-    <h2 th:text="${editando} ? 'Editar inscripcion' : 'Inscribir alumno'"></h2>
+    <h2 th:text="${editando} ? 'Editar inscripción' : 'Inscribir alumno'"></h2>
     <p class="text-muted">
         Escuela: <strong th:text="${actividad.nombre}"></strong>
     </p>
@@ -24,10 +24,10 @@
           th:object="${form}" method="post" class="mt-4" style="max-width: 800px;">
 
         <div class="card mb-3">
-            <div class="card-header">Datos de la inscripcion</div>
+            <div class="card-header"><i class="bi bi-person-plus"></i> Datos de la inscripción</div>
             <div class="card-body">
                 <div class="mb-3">
-                    <label class="form-label">Alumno *</label>
+                    <label class="form-label">Alumno <span class="text-danger">*</span></label>
                     <select th:field="*{alumnoId}" class="form-select" required th:disabled="${editando}">
                         <option value="">-- Selecciona un alumno --</option>
                         <option th:each="a : ${alumnos}"
@@ -36,59 +36,72 @@
                                 th:selected="${form.alumnoId != null and form.alumnoId == a.id}"></option>
                     </select>
                     <input th:if="${editando}" type="hidden" th:field="*{alumnoId}">
+                    <small class="form-text text-muted">Selecciona el alumno que se inscribe en la escuela.</small>
                     <div th:unless="${editando}" class="mt-2">
                         <a th:href="@{/alumnos/nuevo-no-socio(returnTo=${returnTo})}"
                            class="btn btn-sm btn-outline-primary">
-                            <i class="bi bi-person-plus"></i> Anadir alumno no socio
+                            <i class="bi bi-person-plus"></i> Añadir alumno no socio
                         </a>
                     </div>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">Modalidad *</label>
+                    <label class="form-label">Modalidad <span class="text-danger">*</span></label>
                     <select th:field="*{modalidad}" id="modalidadSelect" class="form-select" required>
                         <option th:each="m : ${modalidades}"
                                 th:value="${m}"
                                 th:text="${m.name()}"></option>
                     </select>
-                    <small class="text-muted">
-                        COMPLETO = mes entero · MEDIO = medio mes · POR_DIAS = solo los dias elegidos
+                    <small class="form-text text-muted">
+                        COMPLETO = mes entero · MEDIO = medio mes · POR_DIAS = solo los días elegidos.
                     </small>
                 </div>
 
                 <!-- Bloque POR_DIAS (solo visible si se elige POR_DIAS) -->
                 <div id="bloquePorDias" style="display:none;">
                     <div class="mb-3">
-                        <label class="form-label">Numero de dias al mes *</label>
-                        <input type="number" min="1" max="31" th:field="*{diasAsistidos}" class="form-control">
-                        <small class="text-muted">Ej: si va 3 dias a la semana durante 4 semanas, son 12 dias.</small>
+                        <label class="form-label">Número de días al mes <span class="text-danger">*</span></label>
+                        <input type="number" min="1" max="31" th:field="*{diasAsistidos}" class="form-control"
+                               placeholder="Ej: 12">
+                        <small class="form-text text-muted">
+                            Ej: si va 3 días a la semana durante 4 semanas, son 12 días.
+                        </small>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Dias concretos (opcional)</label>
+                        <label class="form-label">Días concretos (opcional)</label>
                         <input type="text" th:field="*{diasSemanaSeleccionados}" class="form-control"
                                placeholder="Ej: L,M,X o 1,3,5">
-                        <small class="text-muted">Solo informativo para organizar la escuela.</small>
+                        <small class="form-text text-muted">Solo informativo para organizar la escuela.</small>
                     </div>
                 </div>
 
                 <div class="form-check mb-3">
                     <input type="checkbox" th:field="*{permisoImagen}" class="form-check-input" id="permisoImg">
                     <label class="form-check-label" for="permisoImg">
-                        Autoriza imagenes para esta escuela
+                        Autoriza imágenes para esta escuela
                     </label>
+                    <small class="form-text text-muted d-block">
+                        Marca esta casilla si el socio ha firmado la autorización de imagen.
+                    </small>
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label">Observaciones</label>
-                    <textarea th:field="*{observaciones}" class="form-control" rows="3"></textarea>
+                    <textarea th:field="*{observaciones}" class="form-control" rows="3"
+                              placeholder="Ej: alergias, necesidades especiales, etc."></textarea>
+                    <small class="form-text text-muted">Cualquier información adicional relevante.</small>
                 </div>
             </div>
         </div>
 
-        <button type="submit" class="btn btn-primary">
-            <i class="bi bi-save"></i> <span th:text="${editando} ? 'Guardar cambios' : 'Inscribir'"></span>
-        </button>
-        <a th:href="@{'/escuelas/' + ${actividad.id}}" class="btn btn-outline-secondary">Cancelar</a>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-save"></i> <span th:text="${editando} ? 'Guardar cambios' : 'Inscribir'"></span>
+            </button>
+            <a th:href="@{'/escuelas/' + ${actividad.id}}" class="btn btn-outline-secondary btn-lg">
+                <i class="bi bi-x-circle"></i> Cancelar
+            </a>
+        </div>
     </form>
 </div>
 

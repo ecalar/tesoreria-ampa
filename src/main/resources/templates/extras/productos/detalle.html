@@ -19,7 +19,8 @@
             <a th:href="@{/extras/productos}" class="btn btn-outline-secondary btn-sm mb-2">
                 <i class="bi bi-arrow-left"></i> Volver a Productos
             </a>
-            <h2 class="mb-0" th:text="${producto.nombre}"></h2>
+            <h2 class="mb-1" th:text="${producto.nombre}"></h2>
+            <p class="text-muted mb-0">Detalle del producto y pedidos.</p>
         </div>
         <div>
             <a th:href="@{'/extras/productos/' + ${producto.id} + '/editar'}"
@@ -28,7 +29,7 @@
             </a>
             <form th:action="@{'/extras/productos/' + ${producto.id} + '/borrar'}"
                   method="post" class="d-inline"
-                  onsubmit="return confirm('Borrar este producto? Solo es posible si no tiene pedidos.');">
+                  onsubmit="return confirm('¿Borrar este producto? Solo es posible si no tiene pedidos.');">
                 <button type="submit" class="btn btn-outline-danger">
                     <i class="bi bi-trash"></i> Borrar
                 </button>
@@ -37,10 +38,10 @@
     </div>
 
     <div class="card mb-4">
-        <div class="card-header">Datos del producto</div>
+        <div class="card-header"><i class="bi bi-info-circle"></i> Datos del producto</div>
         <div class="card-body">
             <dl class="row mb-0">
-                <dt class="col-sm-3">Descripcion</dt>
+                <dt class="col-sm-3">Descripción</dt>
                 <dd class="col-sm-9" th:text="${producto.descripcion}"></dd>
                 <dt class="col-sm-3">Precio unitario</dt>
                 <dd class="col-sm-9"
@@ -86,7 +87,7 @@
     </div>
 
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4>Pedidos</h4>
+        <h4 class="mb-0">Pedidos</h4>
         <div>
             <div class="btn-group me-2">
                 <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle"
@@ -122,8 +123,8 @@
                     <th class="text-end">Precio</th>
                     <th class="text-end">Subtotal</th>
                     <th>Pagado</th>
-                    <th>Devolucion</th>
-                    <th></th>
+                    <th>Devolución</th>
+                    <th class="text-end">Acciones</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -152,14 +153,14 @@
                               th:action="@{'/extras/productos/' + ${producto.id} + '/pedidos/' + ${pp.id} + '/pagar'}"
                               method="post" class="d-inline">
                             <button type="submit" class="btn btn-sm btn-success" title="Marcar pagado">
-                                <i class="bi bi-check"></i>
+                                <i class="bi bi-check"></i> Pagar
                             </button>
                         </form>
                         <form th:if="${pp.pagado and pp.devolucion == null}"
                               th:action="@{'/extras/productos/' + ${producto.id} + '/pedidos/' + ${pp.id} + '/desmarcar'}"
                               method="post" class="d-inline">
                             <button type="submit" class="btn btn-sm btn-outline-warning" title="Desmarcar">
-                                <i class="bi bi-x"></i>
+                                <i class="bi bi-x"></i> Desmarcar
                             </button>
                         </form>
 
@@ -167,38 +168,38 @@
                         <a th:if="${pp.devolucion == null}"
                            th:href="@{'/extras/productos/' + ${producto.id} + '/pedidos/' + ${pp.id} + '/editar'}"
                            class="btn btn-sm btn-outline-secondary">
-                            <i class="bi bi-pencil"></i>
+                            <i class="bi bi-pencil"></i> Editar
                         </a>
                         <form th:if="${pp.devolucion == null}"
                               th:action="@{'/extras/productos/' + ${producto.id} + '/pedidos/' + ${pp.id} + '/borrar'}"
                               method="post" class="d-inline"
-                              onsubmit="return confirm('Borrar este pedido?');">
+                              onsubmit="return confirm('¿Borrar este pedido?');">
                             <button type="submit" class="btn btn-sm btn-outline-danger">
-                                <i class="bi bi-trash"></i>
+                                <i class="bi bi-trash"></i> Borrar
                             </button>
                         </form>
 
-                        <!-- Devolucion -->
+                        <!-- Devolución -->
                         <button th:if="${pp.pagado and pp.devolucion == null}"
                                 type="button" class="btn btn-sm btn-outline-danger"
                                 data-bs-toggle="collapse"
                                 th:attr="data-bs-target='#dev-' + ${pp.id}"
-                                title="Registrar devolucion">
-                            <i class="bi bi-arrow-return-left"></i>
+                                title="Registrar devolución">
+                            <i class="bi bi-arrow-return-left"></i> Devolver
                         </button>
                         <form th:if="${pp.devolucion != null}"
                               th:action="@{'/extras/productos/' + ${producto.id} + '/pedidos/' + ${pp.id} + '/devolucion/eliminar'}"
                               method="post" class="d-inline"
-                              onsubmit="return confirm('Eliminar la devolucion?');">
+                              onsubmit="return confirm('¿Eliminar la devolución?');">
                             <button type="submit" class="btn btn-sm btn-outline-warning"
-                                    title="Eliminar devolucion">
-                                <i class="bi bi-arrow-counterclockwise"></i>
+                                    title="Eliminar devolución">
+                                <i class="bi bi-arrow-counterclockwise"></i> Quitar devolución
                             </button>
                         </form>
                     </td>
                 </tr>
 
-                <!-- Fila de devolucion (collapse) -->
+                <!-- Fila de devolución (collapse) -->
                 <tr th:each="pp : ${pedidos}" th:if="${pp.pagado and pp.devolucion == null}"
                     class="collapse" th:id="'dev-' + ${pp.id}">
                     <td colspan="9" class="bg-light">
@@ -216,7 +217,7 @@
                                        class="form-control form-control-sm" required>
                             </div>
                             <div class="col-md-3">
-                                <label class="form-label small">Metodo *</label>
+                                <label class="form-label small">Método *</label>
                                 <select name="metodo" class="form-select form-select-sm" required>
                                     <option th:each="m : ${T(com.ampa.tesoreria.model.enums.MetodoPago).values()}"
                                             th:value="${m}" th:text="${m.name()}"></option>
@@ -225,11 +226,12 @@
                             <div class="col-md-3">
                                 <label class="form-label small">Observaciones</label>
                                 <input type="text" name="observaciones"
-                                       class="form-control form-control-sm">
+                                       class="form-control form-control-sm"
+                                       placeholder="Ej: talla incorrecta">
                             </div>
                             <div class="col-md-2">
                                 <button type="submit" class="btn btn-sm btn-danger w-100"
-                                        onclick="return confirm('Registrar la devolucion?');">
+                                        onclick="return confirm('¿Registrar la devolución?');">
                                     <i class="bi bi-check"></i> Registrar
                                 </button>
                             </div>
@@ -239,7 +241,8 @@
 
                 <tr th:if="${#lists.isEmpty(pedidos)}">
                     <td colspan="9" class="text-center text-muted py-4">
-                        No hay pedidos para este producto.
+                        <i class="bi bi-inbox" style="font-size: 2rem;"></i>
+                        <p class="mb-0 mt-2">No hay pedidos para este producto.</p>
                     </td>
                 </tr>
                 </tbody>

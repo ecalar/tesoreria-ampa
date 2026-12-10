@@ -19,20 +19,24 @@
             <a th:href="@{/extras}" class="btn btn-outline-secondary btn-sm mb-2">
                 <i class="bi bi-arrow-left"></i> Volver a Extras
             </a>
-            <h2 class="mb-0">Actividades extras</h2>
+            <h2 class="mb-1">Actividades extras</h2>
+            <p class="text-muted mb-0">Talleres, excursiones y actividades puntuales del AMPA.</p>
         </div>
-        <a th:href="@{/extras/actividades/nueva}" class="btn btn-primary">
+        <a th:href="@{/extras/actividades/nueva}" class="btn btn-primary btn-lg">
             <i class="bi bi-plus-lg"></i> Nueva actividad extra
         </a>
     </div>
 
+    <!-- Filtros -->
     <div class="card mb-3">
+        <div class="card-header"><i class="bi bi-funnel"></i> Filtrar actividades</div>
         <div class="card-body">
             <form th:action="@{/extras/actividades}" method="get" class="row g-2 align-items-end">
                 <div class="col-md-9">
                     <label class="form-label">Buscar por nombre</label>
                     <input type="text" name="q" th:value="${q}" class="form-control"
                            placeholder="Ej: Merienda">
+                    <small class="form-text text-muted">Escribe parte del nombre de la actividad.</small>
                 </div>
                 <div class="col-md-3">
                     <button type="submit" class="btn btn-outline-primary w-100">
@@ -43,6 +47,7 @@
         </div>
     </div>
 
+    <!-- Totales -->
     <div class="row mb-3">
         <div class="col-md-4">
             <div class="card bg-light"><div class="card-body py-2">
@@ -66,6 +71,7 @@
         </div>
     </div>
 
+    <!-- Exportaciones -->
     <div class="mb-3">
         <div class="btn-group">
             <button type="button" class="btn btn-outline-secondary dropdown-toggle"
@@ -73,13 +79,17 @@
                 <i class="bi bi-download"></i> Exportar listado
             </button>
             <ul class="dropdown-menu">
-                <li><a class="dropdown-item" th:href="@{/extras/actividades/export/listado/csv(q=${q})}">CSV</a></li>
-                <li><a class="dropdown-item" th:href="@{/extras/actividades/export/listado/xlsx(q=${q})}">Excel</a></li>
-                <li><a class="dropdown-item" th:href="@{/extras/actividades/export/listado/pdf(q=${q})}">PDF</a></li>
+                <li><a class="dropdown-item" th:href="@{/extras/actividades/export/listado/csv(q=${q})}">
+                    <i class="bi bi-filetype-csv"></i> CSV</a></li>
+                <li><a class="dropdown-item" th:href="@{/extras/actividades/export/listado/xlsx(q=${q})}">
+                    <i class="bi bi-filetype-xlsx"></i> Excel</a></li>
+                <li><a class="dropdown-item" th:href="@{/extras/actividades/export/listado/pdf(q=${q})}">
+                    <i class="bi bi-filetype-pdf"></i> PDF</a></li>
             </ul>
         </div>
     </div>
 
+    <!-- Tabla -->
     <div class="card">
         <div class="table-responsive">
             <table class="table table-hover mb-0">
@@ -90,7 +100,7 @@
                     <th>Horario</th>
                     <th class="text-end">Precio</th>
                     <th class="text-center">Inscritos</th>
-                    <th></th>
+                    <th class="text-end">Acciones</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -117,17 +127,18 @@
                     <td class="text-end">
                         <a th:href="@{'/extras/actividades/' + ${a.id}}"
                            class="btn btn-sm btn-outline-primary">
-                            <i class="bi bi-eye"></i>
+                            <i class="bi bi-eye"></i> Ver
                         </a>
                         <a th:href="@{'/extras/actividades/' + ${a.id} + '/editar'}"
                            class="btn btn-sm btn-outline-secondary">
-                            <i class="bi bi-pencil"></i>
+                            <i class="bi bi-pencil"></i> Editar
                         </a>
                     </td>
                 </tr>
                 <tr th:if="${#lists.isEmpty(actividades)}">
                     <td colspan="6" class="text-center text-muted py-4">
-                        No hay actividades.
+                        <i class="bi bi-inbox" style="font-size: 2rem;"></i>
+                        <p class="mb-0 mt-2">No hay actividades que coincidan con los filtros.</p>
                     </td>
                 </tr>
                 </tbody>

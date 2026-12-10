@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{layout :: head('Inscripcion actividad extra')}"></head>
+<head th:replace="~{layout :: head('Inscripción actividad extra')}"></head>
 <body>
 <div th:replace="~{layout :: sidebar}"></div>
 
@@ -14,7 +14,7 @@
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
 
-    <h2 th:text="${editando} ? 'Editar inscripcion' : 'Inscribir alumno'"></h2>
+    <h2 th:text="${editando} ? 'Editar inscripción' : 'Inscribir alumno'"></h2>
     <p class="text-muted">
         Actividad: <strong th:text="${actividad.nombre}"></strong>
     </p>
@@ -24,10 +24,10 @@
           th:object="${form}" method="post" class="mt-4" style="max-width: 800px;">
 
         <div class="card mb-3">
-            <div class="card-header">Datos de la inscripcion</div>
+            <div class="card-header"><i class="bi bi-person-plus"></i> Datos de la inscripción</div>
             <div class="card-body">
                 <div class="mb-3">
-                    <label class="form-label">Alumno *</label>
+                    <label class="form-label">Alumno <span class="text-danger">*</span></label>
                     <select th:field="*{alumnoId}" class="form-select" required th:disabled="${editando}">
                         <option value="">-- Selecciona un alumno --</option>
                         <option th:each="a : ${alumnos}"
@@ -36,40 +36,48 @@
                                 th:selected="${form.alumnoId != null and form.alumnoId == a.id}"></option>
                     </select>
                     <input th:if="${editando}" type="hidden" th:field="*{alumnoId}">
+                    <small class="form-text text-muted">Selecciona el alumno que se inscribe en la actividad.</small>
                     <div th:unless="${editando}" class="mt-2">
                         <a th:href="@{/alumnos/nuevo-no-socio(returnTo=${returnTo})}"
                            class="btn btn-sm btn-outline-primary">
-                            <i class="bi bi-person-plus"></i> Anadir alumno no socio
+                            <i class="bi bi-person-plus"></i> Añadir alumno no socio
                         </a>
                     </div>
                 </div>
 
                 <div class="alert alert-info">
                     <i class="bi bi-info-circle"></i>
-                    <span th:text="${textoModalidad}">Esta actividad es de pago unico.</span>
+                    <span th:text="${textoModalidad}">Esta actividad es de pago único.</span>
                 </div>
 
                 <div class="form-check mb-3">
                     <input type="checkbox" th:field="*{permisoImagen}" class="form-check-input" id="permisoImg">
                     <label class="form-check-label" for="permisoImg">
-                        Autoriza imagenes para esta actividad
+                        Autoriza imágenes para esta actividad
                     </label>
+                    <small class="form-text text-muted d-block">
+                        Marca esta casilla si el socio ha firmado la autorización de imagen.
+                    </small>
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label">Observaciones</label>
-                    <textarea th:field="*{observaciones}" class="form-control" rows="3"></textarea>
+                    <textarea th:field="*{observaciones}" class="form-control" rows="3"
+                              placeholder="Ej: alergias, necesidades especiales, etc."></textarea>
+                    <small class="form-text text-muted">Cualquier información adicional relevante.</small>
                 </div>
             </div>
         </div>
 
-        <button type="submit" class="btn btn-primary">
-            <i class="bi bi-save"></i>
-            <span th:text="${editando} ? 'Guardar cambios' : 'Inscribir'"></span>
-        </button>
-        <a th:href="@{'/extras/actividades/' + ${actividad.id}}" class="btn btn-outline-secondary">
-            Cancelar
-        </a>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-save"></i>
+                <span th:text="${editando} ? 'Guardar cambios' : 'Inscribir'"></span>
+            </button>
+            <a th:href="@{'/extras/actividades/' + ${actividad.id}}" class="btn btn-outline-secondary btn-lg">
+                <i class="bi bi-x-circle"></i> Cancelar
+            </a>
+        </div>
     </form>
 </div>
 </body>

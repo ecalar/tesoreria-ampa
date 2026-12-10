@@ -11,40 +11,56 @@
     </div>
 
     <h2 th:text="${editando} ? 'Editar producto' : 'Nuevo producto'"></h2>
+    <p class="text-muted" th:if="${!editando}">
+        Rellena los datos del producto. Los campos con <span class="text-danger">*</span> son obligatorios.
+    </p>
 
     <form th:action="${editando} ? @{'/extras/productos/' + ${form.id} + '/editar'} : @{/extras/productos/nuevo}"
           th:object="${form}" method="post" class="mt-4" style="max-width: 800px;">
 
         <div class="card mb-3">
-            <div class="card-header">Datos del producto</div>
+            <div class="card-header"><i class="bi bi-bag"></i> Datos del producto</div>
             <div class="card-body">
                 <div class="mb-3">
-                    <label class="form-label">Nombre *</label>
-                    <input type="text" th:field="*{nombre}" class="form-control" required>
+                    <label class="form-label">Nombre <span class="text-danger">*</span></label>
+                    <input type="text" th:field="*{nombre}" class="form-control" required
+                           placeholder="Ej: Sudadera del AMPA">
+                    <small class="form-text text-muted">Nombre que verán los socios al hacer el pedido.</small>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Descripcion</label>
-                    <textarea th:field="*{descripcion}" class="form-control" rows="2"></textarea>
+                    <label class="form-label">Descripción</label>
+                    <textarea th:field="*{descripcion}" class="form-control" rows="2"
+                              placeholder="Ej: Sudadera azul con el logo del colegio"></textarea>
+                    <small class="form-text text-muted">Breve descripción del producto (opcional).</small>
                 </div>
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label class="form-label">Precio unitario (EUR) *</label>
-                        <input type="number" step="0.01" th:field="*{precioUnitario}" class="form-control" required>
+                        <label class="form-label">Precio unitario (EUR) <span class="text-danger">*</span></label>
+                        <input type="number" step="0.01" th:field="*{precioUnitario}" class="form-control" required
+                               placeholder="0.00">
+                        <small class="form-text text-muted">Precio por unidad.</small>
                     </div>
                     <div class="col-md-6 mb-3">
                         <div class="form-check mt-4">
                             <input type="checkbox" th:field="*{activo}" class="form-check-input" id="activo">
                             <label class="form-check-label" for="activo">Producto activo</label>
+                            <small class="form-text text-muted d-block">
+                                Solo los productos activos se pueden pedir.
+                            </small>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <button type="submit" class="btn btn-primary">
-            <i class="bi bi-save"></i> <span th:text="${editando} ? 'Guardar cambios' : 'Crear producto'"></span>
-        </button>
-        <a th:href="@{/extras/productos}" class="btn btn-outline-secondary">Cancelar</a>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-save"></i> <span th:text="${editando} ? 'Guardar cambios' : 'Crear producto'"></span>
+            </button>
+            <a th:href="@{/extras/productos}" class="btn btn-outline-secondary btn-lg">
+                <i class="bi bi-x-circle"></i> Cancelar
+            </a>
+        </div>
     </form>
 </div>
 </body>

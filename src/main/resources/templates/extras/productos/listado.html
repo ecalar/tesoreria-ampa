@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{layout :: head('Extras')}"></head>
+<head th:replace="~{layout :: head('Productos')}"></head>
 <body>
 <div th:replace="~{layout :: sidebar}"></div>
 
@@ -13,24 +13,29 @@
         <span th:text="${error}"></span>
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
+
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
             <a th:href="@{/extras}" class="btn btn-outline-secondary btn-sm mb-2">
-                <i class="bi bi-arrow-left"></i> Volver
+                <i class="bi bi-arrow-left"></i> Volver a Extras
             </a>
-            <h2 class="mb-0">Productos</h2>
+            <h2 class="mb-1">Productos</h2>
+            <p class="text-muted mb-0">Sudaderas, camisetas y otros productos del AMPA.</p>
         </div>
-        <a th:href="@{/extras/productos/nuevo}" class="btn btn-primary">
+        <a th:href="@{/extras/productos/nuevo}" class="btn btn-primary btn-lg">
             <i class="bi bi-plus-lg"></i> Nuevo producto
         </a>
     </div>
 
+    <!-- Filtros -->
     <div class="card mb-3">
+        <div class="card-header"><i class="bi bi-funnel"></i> Filtrar productos</div>
         <div class="card-body">
             <form th:action="@{/extras/productos}" method="get" class="row g-2 align-items-end">
                 <div class="col-md-9">
                     <label class="form-label">Buscar por nombre</label>
                     <input type="text" name="q" th:value="${q}" class="form-control" placeholder="Ej: Sudadera">
+                    <small class="form-text text-muted">Escribe parte del nombre del producto.</small>
                 </div>
                 <div class="col-md-3">
                     <button type="submit" class="btn btn-outline-primary w-100">
@@ -41,6 +46,7 @@
         </div>
     </div>
 
+    <!-- Totales -->
     <div class="row mb-3">
         <div class="col-md-2">
             <div class="card bg-light"><div class="card-body py-2">
@@ -84,30 +90,35 @@
         </div>
     </div>
 
+    <!-- Exportaciones -->
     <div class="mb-3">
         <div class="btn-group">
             <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
                 <i class="bi bi-download"></i> Exportar listado
             </button>
             <ul class="dropdown-menu">
-                <li><a class="dropdown-item" th:href="@{/extras/productos/export/listado/csv(q=${q})}">CSV</a></li>
-                <li><a class="dropdown-item" th:href="@{/extras/productos/export/listado/xlsx(q=${q})}">Excel</a></li>
-                <li><a class="dropdown-item" th:href="@{/extras/productos/export/listado/pdf(q=${q})}">PDF</a></li>
+                <li><a class="dropdown-item" th:href="@{/extras/productos/export/listado/csv(q=${q})}">
+                    <i class="bi bi-filetype-csv"></i> CSV</a></li>
+                <li><a class="dropdown-item" th:href="@{/extras/productos/export/listado/xlsx(q=${q})}">
+                    <i class="bi bi-filetype-xlsx"></i> Excel</a></li>
+                <li><a class="dropdown-item" th:href="@{/extras/productos/export/listado/pdf(q=${q})}">
+                    <i class="bi bi-filetype-pdf"></i> PDF</a></li>
             </ul>
         </div>
     </div>
 
+    <!-- Tabla -->
     <div class="card">
         <div class="table-responsive">
             <table class="table table-hover mb-0">
                 <thead>
                 <tr>
                     <th>Nombre</th>
-                    <th>Descripcion</th>
+                    <th>Descripción</th>
                     <th class="text-end">Precio</th>
                     <th class="text-center">Activo</th>
                     <th class="text-center">Pedidos</th>
-                    <th></th>
+                    <th class="text-end">Acciones</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -119,23 +130,24 @@
                     <td class="text-end"
                         th:text="${#numbers.formatDecimal(p.precioUnitario, 1, 2)} + ' EUR'"></td>
                     <td class="text-center">
-                        <span th:if="${p.activo}" class="badge bg-success">SI</span>
+                        <span th:if="${p.activo}" class="badge bg-success">SÍ</span>
                         <span th:unless="${p.activo}" class="badge bg-secondary">NO</span>
                     </td>
                     <td class="text-center" th:text="${p.pedidos.size()}"></td>
                     <td class="text-end">
-                        <a th:href="@{'/extras/' + ${p.id}}" class="btn btn-sm btn-outline-primary">
-                            <i class="bi bi-eye"></i>
+                        <a th:href="@{'/extras/productos/' + ${p.id}}" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-eye"></i> Ver
                         </a>
                         <a th:href="@{'/extras/productos/' + ${p.id} + '/editar'}"
                            class="btn btn-sm btn-outline-secondary">
-                            <i class="bi bi-pencil"></i>
+                            <i class="bi bi-pencil"></i> Editar
                         </a>
                     </td>
                 </tr>
                 <tr th:if="${#lists.isEmpty(productos)}">
                     <td colspan="6" class="text-center text-muted py-4">
-                        No hay productos.
+                        <i class="bi bi-inbox" style="font-size: 2rem;"></i>
+                        <p class="mb-0 mt-2">No hay productos que coincidan con los filtros.</p>
                     </td>
                 </tr>
                 </tbody>

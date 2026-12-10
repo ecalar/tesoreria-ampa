@@ -5,36 +5,163 @@
 <div th:replace="~{layout :: sidebar}"></div>
 
 <div class="p-4">
-    <div th:if="${sinCurso}" class="alert alert-warning">
-        No hay ningun curso escolar abierto. <a th:href="@{/cursos}">Crea uno aquí</a>.
+    <!-- Cabecera con curso activo -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">Panel de control</h2>
+            <p class="text-muted mb-0" th:if="${cursoActivo != null}">
+                Curso activo: <strong th:text="${cursoActivo.nombre}"></strong>
+            </p>
+            <p class="text-danger mb-0" th:if="${sinCurso}">
+                <i class="bi bi-exclamation-triangle"></i>
+                No hay ningún curso activo. Ve a <a th:href="@{/cursos}">Cursos</a> para crear uno.
+            </p>
+        </div>
     </div>
-    <h2>Bienvenido/a a Tesorería AMPA</h2>
-    <p class="text-muted">Panel principal del programa de tesorería.</p>
 
-    <div class="row mt-4">
-        <div class="col-md-6 mb-3">
-            <div class="card">
+    <!-- Tarjetas de resumen -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card card-resumen h-100 border-primary">
                 <div class="card-body">
-                    <h5 class="card-title">Curso activo</h5>
-                    <div th:if="${cursoActivo}">
-                        <p class="mb-1"><strong th:text="${cursoActivo.nombre}"></strong></p>
-                        <p class="text-muted mb-0">
-                            <span th:text="${#temporals.format(cursoActivo.fechaInicio, 'dd/MM/yyyy')}"></span>
-                            -
-                            <span th:text="${#temporals.format(cursoActivo.fechaFin, 'dd/MM/yyyy')}"></span>
-                        </p>
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <small class="text-muted text-uppercase">Socios</small>
+                            <h2 class="mb-0 mt-2" th:text="${numSocios}">0</h2>
+                            <small class="text-muted" th:text="${#numbers.formatDecimal(totalSocios, 1, 2)} + ' EUR recaudados'"></small>
+                        </div>
+                        <i class="bi bi-people icono-resumen text-primary"></i>
                     </div>
-                    <p th:if="${cursoActivo == null}" class="text-warning mb-0">Sin curso activo</p>
                 </div>
             </div>
         </div>
-        <div class="col-md-6 mb-3">
+
+        <div class="col-md-3">
+            <div class="card card-resumen h-100 border-success">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <small class="text-muted text-uppercase">Ingresos</small>
+                            <h2 class="mb-0 mt-2 text-success" th:text="${#numbers.formatDecimal(totalIngresos, 1, 2)} + ' EUR'">0 EUR</h2>
+                            <small class="text-muted">Del curso actual</small>
+                        </div>
+                        <i class="bi bi-arrow-down-circle icono-resumen text-success"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card card-resumen h-100 border-danger">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <small class="text-muted text-uppercase">Gastos</small>
+                            <h2 class="mb-0 mt-2 text-danger" th:text="${#numbers.formatDecimal(totalGastos, 1, 2)} + ' EUR'">0 EUR</h2>
+                            <small class="text-muted">Del curso actual</small>
+                        </div>
+                        <i class="bi bi-arrow-up-circle icono-resumen text-danger"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card card-resumen h-100 border-info">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <small class="text-muted text-uppercase">Saldo</small>
+                            <h2 class="mb-0 mt-2" th:classappend="${saldo >= 0} ? 'text-info' : 'text-danger'"
+                                th:text="${#numbers.formatDecimal(saldo, 1, 2)} + ' EUR'">0 EUR</h2>
+                            <small class="text-muted">Ingresos - Gastos</small>
+                        </div>
+                        <i class="bi bi-wallet2 icono-resumen text-info"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accesos rápidos -->
+    <h4 class="mb-3">Accesos rápidos</h4>
+    <div class="row g-3">
+        <div class="col-md-3">
+            <a th:href="@{/socios/nuevo}" class="text-decoration-none">
+                <div class="card h-100 card-acceso">
+                    <div class="card-body text-center py-4">
+                        <i class="bi bi-person-plus icono-acceso"></i>
+                        <h5 class="mt-2 mb-0">Nuevo socio</h5>
+                        <small class="text-muted">Registrar un socio</small>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a th:href="@{/extraescolares/nueva}" class="text-decoration-none">
+                <div class="card h-100 card-acceso">
+                    <div class="card-body text-center py-4">
+                        <i class="bi bi-calendar-plus icono-acceso"></i>
+                        <h5 class="mt-2 mb-0">Nueva actividad</h5>
+                        <small class="text-muted">Crear extraescolar</small>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a th:href="@{/gastos/nuevo}" class="text-decoration-none">
+                <div class="card h-100 card-acceso">
+                    <div class="card-body text-center py-4">
+                        <i class="bi bi-receipt icono-acceso"></i>
+                        <h5 class="mt-2 mb-0">Nuevo gasto</h5>
+                        <small class="text-muted">Registrar un gasto</small>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a th:href="@{/contabilidad}" class="text-decoration-none">
+                <div class="card h-100 card-acceso">
+                    <div class="card-body text-center py-4">
+                        <i class="bi bi-graph-up icono-acceso"></i>
+                        <h5 class="mt-2 mb-0">Contabilidad</h5>
+                        <small class="text-muted">Ver balance</small>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Estado de actividades -->
+    <h4 class="mb-3 mt-4">Resumen de actividades</h4>
+    <div class="row g-3">
+        <div class="col-md-4">
             <div class="card">
                 <div class="card-body">
-                    <h5 class="card-title">Accesos rapidos</h5>
-                    <a th:href="@{/socios}" class="btn btn-sm btn-outline-primary mb-1">Socios</a>
-                    <a th:href="@{/extraescolares}" class="btn btn-sm btn-outline-primary mb-1">Extraescolares</a>
-                    <a th:href="@{/ajustes}" class="btn btn-sm btn-outline-secondary mb-1">Ajustes</a>
+                    <div class="d-flex justify-content-between">
+                        <span><i class="bi bi-calendar-week"></i> Extraescolares</span>
+                        <strong th:text="${numExtraescolares}">0</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <span><i class="bi bi-mortarboard"></i> Escuelas</span>
+                        <strong th:text="${numEscuelas}">0</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <span><i class="bi bi-bag"></i> Extras</span>
+                        <strong th:text="${numExtras}">0</strong>
+                    </div>
                 </div>
             </div>
         </div>

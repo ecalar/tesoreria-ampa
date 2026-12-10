@@ -14,49 +14,61 @@
     <p class="text-muted">
         Socio: <strong th:text="${socio.nombre + ' ' + socio.apellidos}"></strong>
     </p>
+    <p class="text-muted" th:if="${!editando}">
+        Rellena los datos del alumno. Los campos con <span class="text-danger">*</span> son obligatorios.
+    </p>
 
     <form th:action="${editando} ? @{'/socios/' + ${socio.id} + '/alumnos/' + ${form.id} + '/editar'}
                                   : @{'/socios/' + ${socio.id} + '/alumnos/nuevo'}"
           th:object="${form}" method="post" class="mt-4" style="max-width: 900px;">
 
         <div class="card mb-3">
-            <div class="card-header">Datos del alumno</div>
+            <div class="card-header"><i class="bi bi-person"></i> Datos del alumno</div>
             <div class="card-body">
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label class="form-label">Nombre *</label>
-                        <input type="text" th:field="*{nombre}" class="form-control" required>
+                        <label class="form-label">Nombre <span class="text-danger">*</span></label>
+                        <input type="text" th:field="*{nombre}" class="form-control" required
+                               placeholder="Ej: Lucía">
                     </div>
                     <div class="col-md-6 mb-3">
-                        <label class="form-label">Apellidos *</label>
-                        <input type="text" th:field="*{apellidos}" class="form-control" required>
+                        <label class="form-label">Apellidos <span class="text-danger">*</span></label>
+                        <input type="text" th:field="*{apellidos}" class="form-control" required
+                               placeholder="Ej: García López">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Curso</label>
-                        <input type="text" th:field="*{curso}" class="form-control" placeholder="Ej: 3A, 5 anos B, PLURI">
+                        <input type="text" th:field="*{curso}" class="form-control"
+                               placeholder="Ej: 3A, 5 años B, PLURI">
+                        <small class="form-text text-muted">Curso o clase del alumno.</small>
                     </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Fecha de nacimiento</label>
                         <input type="date" th:field="*{fechaNacimiento}" class="form-control">
+                        <small class="form-text text-muted">Fecha de nacimiento del alumno.</small>
                     </div>
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Alergias</label>
-                    <textarea th:field="*{alergias}" class="form-control" rows="2"></textarea>
+                    <textarea th:field="*{alergias}" class="form-control" rows="2"
+                              placeholder="Ej: alergia a frutos secos"></textarea>
+                    <small class="form-text text-muted">Alergias conocidas del alumno (opcional).</small>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Observaciones medicas</label>
-                    <textarea th:field="*{observacionesMedicas}" class="form-control" rows="2"></textarea>
+                    <label class="form-label">Observaciones médicas</label>
+                    <textarea th:field="*{observacionesMedicas}" class="form-control" rows="2"
+                              placeholder="Ej: asma, requiere inhalador"></textarea>
+                    <small class="form-text text-muted">Cualquier información médica relevante (opcional).</small>
                 </div>
             </div>
         </div>
 
         <div class="card mb-3">
-            <div class="card-header">Contactos de emergencia</div>
+            <div class="card-header"><i class="bi bi-telephone"></i> Contactos de emergencia</div>
             <div class="card-body">
-                <p class="text-muted small">Rellena al menos uno. Los huecos vacios se ignoran.</p>
+                <p class="text-muted small">Rellena al menos uno. Los huecos vacíos se ignoran.</p>
 
                 <div th:each="c, iter : *{contactos}" class="row mb-2 align-items-end">
                     <div class="col-md-1">
@@ -67,12 +79,12 @@
                     <div class="col-md-3">
                         <label class="form-label small">Nombre</label>
                         <input type="text" th:field="*{contactos[__${iter.index}__].nombre}"
-                               class="form-control form-control-sm">
+                               class="form-control form-control-sm" placeholder="Ej: María López">
                     </div>
                     <div class="col-md-3">
-                        <label class="form-label small">Telefono</label>
+                        <label class="form-label small">Teléfono</label>
                         <input type="text" th:field="*{contactos[__${iter.index}__].telefono}"
-                               class="form-control form-control-sm">
+                               class="form-control form-control-sm" placeholder="Ej: 600 123 456">
                     </div>
                     <div class="col-md-3">
                         <label class="form-label small">Parentesco</label>
@@ -83,10 +95,14 @@
             </div>
         </div>
 
-        <button type="submit" class="btn btn-primary">
-            <i class="bi bi-save"></i> <span th:text="${editando} ? 'Guardar cambios' : 'Anadir alumno'"></span>
-        </button>
-        <a th:href="@{'/socios/' + ${socio.id}}" class="btn btn-outline-secondary">Cancelar</a>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-save"></i> <span th:text="${editando} ? 'Guardar cambios' : 'Añadir alumno'"></span>
+            </button>
+            <a th:href="@{'/socios/' + ${socio.id}}" class="btn btn-outline-secondary btn-lg">
+                <i class="bi bi-x-circle"></i> Cancelar
+            </a>
+        </div>
     </form>
 </div>
 </body>

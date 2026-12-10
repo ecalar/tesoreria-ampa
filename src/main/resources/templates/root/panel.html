@@ -5,8 +5,8 @@
 <div th:replace="~{layout :: sidebar}"></div>
 
 <div class="p-4">
-    <h2><i class="bi bi-key"></i> Panel de Root</h2>
-    <p class="text-muted">
+    <h2 class="mb-1"><i class="bi bi-key"></i> Panel de Root</h2>
+    <p class="text-muted mb-4">
         Desde aquí puedes resetear la contraseña de cualquier usuario sin conocer la actual.
         Esta página no está enlazada en el menú y solo es accesible para el usuario <strong>root</strong>.
     </p>
@@ -14,34 +14,38 @@
     <div th:if="${mensaje}" class="alert alert-success" th:text="${mensaje}"></div>
     <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
 
-    <table class="table table-striped mt-3" style="max-width: 800px;">
-        <thead>
-        <tr>
-            <th>Usuario</th>
-            <th>Activo</th>
-            <th>Nueva contraseña</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="u : ${usuarios}">
-            <td th:text="${u.username}"></td>
-            <td>
-                <span th:if="${u.activo}" class="badge bg-success">Sí</span>
-                <span th:unless="${u.activo}" class="badge bg-secondary">No</span>
-            </td>
-            <td>
-                <form th:action="@{/root/resetear-password}" method="post" class="d-flex gap-2">
-                    <input type="hidden" name="username" th:value="${u.username}">
-                    <input type="text" name="nuevaPassword" class="form-control form-control-sm"
-                           placeholder="Nueva contraseña" required minlength="4" style="width: 200px;">
-                    <button type="submit" class="btn btn-sm btn-warning">
-                        <i class="bi bi-arrow-repeat"></i> Resetear
-                    </button>
-                </form>
-            </td>
-        </tr>
-        </tbody>
-    </table>
+    <div class="card" style="max-width: 900px;">
+        <div class="table-responsive">
+            <table class="table table-striped mb-0">
+                <thead>
+                <tr>
+                    <th>Usuario</th>
+                    <th>Activo</th>
+                    <th>Nueva contraseña</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="u : ${usuarios}">
+                    <td th:text="${u.username}"></td>
+                    <td>
+                        <span th:if="${u.activo}" class="badge bg-success">Sí</span>
+                        <span th:unless="${u.activo}" class="badge bg-secondary">No</span>
+                    </td>
+                    <td>
+                        <form th:action="@{/root/resetear-password}" method="post" class="d-flex gap-2">
+                            <input type="hidden" name="username" th:value="${u.username}">
+                            <input type="text" name="nuevaPassword" class="form-control form-control-sm"
+                                   placeholder="Nueva contraseña" required minlength="4" style="width: 200px;">
+                            <button type="submit" class="btn btn-sm btn-warning">
+                                <i class="bi bi-arrow-repeat"></i> Resetear
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 </div>
 </body>
 </html>

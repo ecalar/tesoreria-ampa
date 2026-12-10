@@ -15,13 +15,16 @@
     </div>
 
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 th:text="${socio.nombre + ' ' + socio.apellidos}"></h2>
+        <div>
+            <h2 class="mb-1" th:text="${socio.nombre + ' ' + socio.apellidos}"></h2>
+            <p class="text-muted mb-0">Detalle del socio y sus alumnos.</p>
+        </div>
         <div>
             <a th:href="@{'/socios/' + ${socio.id} + '/editar'}" class="btn btn-outline-secondary">
                 <i class="bi bi-pencil"></i> Editar
             </a>
             <form th:action="@{'/socios/' + ${socio.id} + '/borrar'}" method="post" class="d-inline"
-                  onsubmit="return confirm('Borrar este socio y todos sus alumnos?');">
+                  onsubmit="return confirm('¿Borrar este socio y todos sus alumnos?');">
                 <button type="submit" class="btn btn-outline-danger">
                     <i class="bi bi-trash"></i> Borrar
                 </button>
@@ -34,31 +37,31 @@
 
     <!-- Datos del socio -->
     <div class="card mb-4">
-        <div class="card-header">Datos del socio</div>
+        <div class="card-header"><i class="bi bi-person"></i> Datos del socio</div>
         <div class="card-body">
             <div class="row">
                 <div class="col-md-6">
                     <dl class="row mb-0">
                         <dt class="col-sm-4">DNI</dt><dd class="col-sm-8" th:text="${socio.dni}"></dd>
                         <dt class="col-sm-4">Email</dt><dd class="col-sm-8" th:text="${socio.email}"></dd>
-                        <dt class="col-sm-4">Telefono</dt><dd class="col-sm-8" th:text="${socio.telefono}"></dd>
-                        <dt class="col-sm-4">Direccion</dt><dd class="col-sm-8" th:text="${socio.direccion}"></dd>
+                        <dt class="col-sm-4">Teléfono</dt><dd class="col-sm-8" th:text="${socio.telefono}"></dd>
+                        <dt class="col-sm-4">Dirección</dt><dd class="col-sm-8" th:text="${socio.direccion}"></dd>
                     </dl>
                 </div>
                 <div class="col-md-6">
                     <dl class="row mb-0">
-                        <dt class="col-sm-4">Metodo pago</dt>
+                        <dt class="col-sm-4">Método pago</dt>
                         <dd class="col-sm-8">
                             <span class="badge bg-info" th:text="${socio.metodoPago.name()}"></span>
                         </dd>
-                        <dt class="col-sm-4">N. recibo</dt><dd class="col-sm-8" th:text="${socio.numeroRecibo}"></dd>
+                        <dt class="col-sm-4">Nº recibo</dt><dd class="col-sm-8" th:text="${socio.numeroRecibo}"></dd>
                         <dt class="col-sm-4">Cuota</dt>
                         <dd class="col-sm-8" th:text="${#numbers.formatDecimal(socio.cuotaImporte, 1, 2)} + ' EUR'"></dd>
                         <dt class="col-sm-4">Fecha alta</dt>
                         <dd class="col-sm-8" th:text="${#temporals.format(socio.fechaAlta, 'dd/MM/yyyy')}"></dd>
                         <dt class="col-sm-4">Permiso imagen</dt>
                         <dd class="col-sm-8">
-                            <span th:if="${socio.permisoImagen}" class="badge bg-success">SI</span>
+                            <span th:if="${socio.permisoImagen}" class="badge bg-success">SÍ</span>
                             <span th:unless="${socio.permisoImagen}" class="badge bg-secondary">NO</span>
                         </dd>
                     </dl>
@@ -69,9 +72,9 @@
 
     <!-- Alumnos -->
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4>Alumnos/as</h4>
+        <h4 class="mb-0">Alumnos/as</h4>
         <a th:href="@{'/socios/' + ${socio.id} + '/alumnos/nuevo'}" class="btn btn-sm btn-primary">
-            <i class="bi bi-plus-lg"></i> Anadir alumno
+            <i class="bi bi-plus-lg"></i> Añadir alumno
         </a>
     </div>
 
@@ -84,8 +87,8 @@
                     <th>Curso</th>
                     <th>F. nacimiento</th>
                     <th>Alergias</th>
-                    <th>Contactos emergencia</th>
-                    <th></th>
+                    <th class="text-center">Contactos emergencia</th>
+                    <th class="text-end">Acciones</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -94,26 +97,27 @@
                     <td th:text="${a.curso}"></td>
                     <td th:text="${a.fechaNacimiento != null ? #temporals.format(a.fechaNacimiento, 'dd/MM/yyyy') : ''}"></td>
                     <td th:text="${a.alergias}"></td>
-                    <td>
+                    <td class="text-center">
                         <span th:text="${a.contactosEmergencia.size()}" class="badge bg-secondary"></span>
                     </td>
                     <td class="text-end">
                         <a th:href="@{'/socios/' + ${socio.id} + '/alumnos/' + ${a.id} + '/editar'}"
                            class="btn btn-sm btn-outline-secondary">
-                            <i class="bi bi-pencil"></i>
+                            <i class="bi bi-pencil"></i> Editar
                         </a>
                         <form th:action="@{'/socios/' + ${socio.id} + '/alumnos/' + ${a.id} + '/borrar'}"
                               method="post" class="d-inline"
-                              onsubmit="return confirm('Borrar este alumno?');">
+                              onsubmit="return confirm('¿Borrar este alumno?');">
                             <button type="submit" class="btn btn-sm btn-outline-danger">
-                                <i class="bi bi-trash"></i>
+                                <i class="bi bi-trash"></i> Borrar
                             </button>
                         </form>
                     </td>
                 </tr>
                 <tr th:if="${#lists.isEmpty(alumnos)}">
                     <td colspan="6" class="text-center text-muted py-4">
-                        Este socio aun no tiene alumnos registrados.
+                        <i class="bi bi-inbox" style="font-size: 2rem;"></i>
+                        <p class="mb-0 mt-2">Este socio aún no tiene alumnos registrados.</p>
                     </td>
                 </tr>
                 </tbody>

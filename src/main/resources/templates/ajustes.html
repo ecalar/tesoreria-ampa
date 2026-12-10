@@ -13,82 +13,101 @@
         <span th:text="${error}"></span>
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
-    <h2>Ajustes</h2>
+
+    <h2 class="mb-1">Ajustes</h2>
+    <p class="text-muted mb-4">Configuración general del programa.</p>
 
     <form th:action="@{/ajustes}" th:object="${form}" method="post" class="mt-4" style="max-width: 800px;">
 
         <div class="card mb-3">
-            <div class="card-header">Datos de la AMPA</div>
+            <div class="card-header"><i class="bi bi-building"></i> Datos de la AMPA</div>
             <div class="card-body">
                 <div class="mb-3">
                     <label class="form-label">Nombre</label>
-                    <input type="text" th:field="*{nombreAmpa}" class="form-control">
+                    <input type="text" th:field="*{nombreAmpa}" class="form-control"
+                           placeholder="Ej: AMPA DEDU">
                 </div>
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label">CIF</label>
-                        <input type="text" th:field="*{cifAmpa}" class="form-control">
+                        <input type="text" th:field="*{cifAmpa}" class="form-control"
+                               placeholder="Ej: G12345678">
                     </div>
                     <div class="col-md-6 mb-3">
-                        <label class="form-label">Telefono</label>
-                        <input type="text" th:field="*{telefonoAmpa}" class="form-control">
+                        <label class="form-label">Teléfono</label>
+                        <input type="text" th:field="*{telefonoAmpa}" class="form-control"
+                               placeholder="Ej: 600 123 456">
                     </div>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Direccion</label>
-                    <input type="text" th:field="*{direccionAmpa}" class="form-control">
+                    <label class="form-label">Dirección</label>
+                    <input type="text" th:field="*{direccionAmpa}" class="form-control"
+                           placeholder="Ej: CEIP María Auxiliadora, Morón de la Frontera">
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Email</label>
-                    <input type="email" th:field="*{emailAmpa}" class="form-control">
+                    <input type="email" th:field="*{emailAmpa}" class="form-control"
+                           placeholder="Ej: ampa@colegio.com">
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Cuenta bancaria</label>
-                    <input type="text" th:field="*{cuentaAmpa}" class="form-control">
+                    <input type="text" th:field="*{cuentaAmpa}" class="form-control"
+                           placeholder="Ej: ES54 0049 1694 8023 1020 6055">
+                    <small class="form-text text-muted">Cuenta para transferencias de socios.</small>
                 </div>
             </div>
         </div>
 
         <div class="card mb-3">
-            <div class="card-header">Cuotas y descuentos</div>
+            <div class="card-header"><i class="bi bi-cash-coin"></i> Cuotas y descuentos</div>
             <div class="card-body">
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Cuota anual de socio (EUR)</label>
-                        <input type="number" step="0.01" th:field="*{cuotaSocio}" class="form-control">
+                        <input type="number" step="0.01" th:field="*{cuotaSocio}" class="form-control"
+                               placeholder="15.00">
+                        <small class="form-text text-muted">Importe que paga cada socio al año.</small>
                     </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Descuento socio global (%)</label>
-                        <input type="number" step="0.01" th:field="*{descuentoSocioGlobal}" class="form-control">
+                        <input type="number" step="0.01" th:field="*{descuentoSocioGlobal}" class="form-control"
+                               placeholder="0">
+                        <small class="form-text text-muted">Se aplica a actividades si no tienen descuento propio.</small>
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="card mb-3">
-            <div class="card-header">IVA (opcional)</div>
+            <div class="card-header"><i class="bi bi-percent"></i> IVA (opcional)</div>
             <div class="card-body">
                 <div class="form-check mb-3">
                     <input type="checkbox" th:field="*{ivaActivado}" class="form-check-input">
                     <label class="form-check-label">Aplicar IVA en las actividades</label>
+                    <small class="form-text text-muted d-block">
+                        Marca esta casilla si la AMPA aplica IVA en sus actividades.
+                    </small>
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Porcentaje de IVA (%)</label>
-                    <input type="number" step="0.01" th:field="*{ivaPorcentaje}" class="form-control">
+                    <input type="number" step="0.01" th:field="*{ivaPorcentaje}" class="form-control"
+                           placeholder="21" style="max-width: 200px;">
                 </div>
             </div>
         </div>
 
         <div class="card mb-3">
-            <div class="card-header">Seguridad</div>
+            <div class="card-header"><i class="bi bi-shield-lock"></i> Seguridad</div>
             <div class="card-body">
-                <label class="form-label">Tiempo de inactividad antes de cerrar sesion (min)</label>
-                <input type="number" th:field="*{sesionTimeoutMinutos}" class="form-control" style="max-width: 200px;">
+                <label class="form-label">Tiempo de inactividad antes de cerrar sesión (min)</label>
+                <input type="number" th:field="*{sesionTimeoutMinutos}" class="form-control"
+                       style="max-width: 200px;" placeholder="30">
+                <small class="form-text text-muted">Minutos sin actividad antes de cerrar la sesión automáticamente.</small>
             </div>
         </div>
 
         <div class="card mb-3">
-            <div class="card-header">Categorías de gasto</div>
+            <div class="card-header"><i class="bi bi-tags"></i> Categorías de gasto</div>
             <div class="card-body">
                 <p class="text-muted mb-2">Gestiona las categorías que aparecen al registrar un gasto.</p>
                 <a th:href="@{/ajustes/categorias-gastos}" class="btn btn-outline-primary">
@@ -97,14 +116,14 @@
             </div>
         </div>
 
+        <button type="submit" class="btn btn-primary btn-lg">
+            <i class="bi bi-save"></i> Guardar ajustes
+        </button>
+    </form>
 
-
-        <button type="submit" class="btn btn-primary">Guardar ajustes</button>
-
-            </form>
-    <p></p>
-    <div class="card mb-3">
-        <div class="card-header">Backups</div>
+    <!-- Backups (fuera del formulario principal) -->
+    <div class="card mb-3 mt-4" style="max-width: 800px;">
+        <div class="card-header"><i class="bi bi-cloud-arrow-down"></i> Backups</div>
         <div class="card-body">
             <p class="text-muted">
                 Los backups incluyen la base de datos y las facturas adjuntas.

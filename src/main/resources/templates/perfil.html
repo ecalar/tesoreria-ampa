@@ -5,23 +5,36 @@
 <div th:replace="~{layout :: sidebar}"></div>
 
 <div class="p-4">
-    <h2>Mi perfil</h2>
-    <p class="text-muted">Usuario: <strong th:text="${username}"></strong></p>
+    <h2 class="mb-1">Mi perfil</h2>
+    <p class="text-muted mb-4">
+        Usuario: <strong th:text="${username}"></strong>
+    </p>
 
-    <form th:action="@{/perfil/cambiar-password}" th:object="${form}" method="post" style="max-width: 500px;" class="mt-4">
-        <div class="mb-3">
-            <label class="form-label">Contrasena actual</label>
-            <input type="password" th:field="*{passwordActual}" class="form-control" required>
+    <form th:action="@{/perfil/cambiar-password}" th:object="${form}" method="post"
+          style="max-width: 500px;" class="mt-4">
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-key"></i> Cambiar contraseña</div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label">Contraseña actual <span class="text-danger">*</span></label>
+                    <input type="password" th:field="*{passwordActual}" class="form-control" required>
+                    <small class="form-text text-muted">Introduce tu contraseña actual para confirmar.</small>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Contraseña nueva <span class="text-danger">*</span></label>
+                    <input type="password" th:field="*{passwordNueva}" class="form-control" required minlength="6">
+                    <small class="form-text text-muted">Mínimo 6 caracteres.</small>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Repetir contraseña nueva <span class="text-danger">*</span></label>
+                    <input type="password" th:field="*{passwordConfirmacion}" class="form-control" required minlength="6">
+                    <small class="form-text text-muted">Vuelve a escribir la nueva contraseña.</small>
+                </div>
+            </div>
         </div>
-        <div class="mb-3">
-            <label class="form-label">Contrasena nueva</label>
-            <input type="password" th:field="*{passwordNueva}" class="form-control" required minlength="6">
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Repetir contrasena nueva</label>
-            <input type="password" th:field="*{passwordConfirmacion}" class="form-control" required minlength="6">
-        </div>
-        <button type="submit" class="btn btn-primary">Cambiar contrasena</button>
+        <button type="submit" class="btn btn-primary btn-lg">
+            <i class="bi bi-save"></i> Cambiar contraseña
+        </button>
     </form>
 </div>
 </body>

@@ -5,19 +5,23 @@
 <div th:replace="~{layout :: sidebar}"></div>
 
 <div class="p-4">
-    <h2>Contabilidad</h2>
+    <h2 class="mb-1">Contabilidad</h2>
+    <p class="text-muted mb-4">Libro de caja, resumen mensual y balance por apartado.</p>
 
     <!-- Filtros de fecha -->
     <div class="card mb-3">
+        <div class="card-header"><i class="bi bi-funnel"></i> Filtrar por fechas</div>
         <div class="card-body">
             <form th:action="@{/contabilidad}" method="get" class="row g-2 align-items-end">
                 <div class="col-md-4">
                     <label class="form-label">Desde</label>
                     <input type="date" name="desde" th:value="${desde}" class="form-control">
+                    <small class="form-text text-muted">Fecha inicial del periodo.</small>
                 </div>
                 <div class="col-md-4">
                     <label class="form-label">Hasta</label>
                     <input type="date" name="hasta" th:value="${hasta}" class="form-control">
+                    <small class="form-text text-muted">Fecha final del periodo.</small>
                 </div>
                 <div class="col-md-4">
                     <button type="submit" class="btn btn-outline-primary w-100">
@@ -75,7 +79,7 @@
         </div>
     </div>
 
-    <!-- Botones de exportación -->
+    <!-- Exportaciones -->
     <div class="mb-3">
         <div class="btn-group">
             <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
@@ -83,31 +87,40 @@
             </button>
             <ul class="dropdown-menu">
                 <li th:if="${vista == 'libro'}">
-                    <a class="dropdown-item" th:href="@{/contabilidad/export/libro/csv(desde=${desde},hasta=${hasta})}">Libro CSV</a>
+                    <a class="dropdown-item" th:href="@{/contabilidad/export/libro/csv(desde=${desde},hasta=${hasta})}">
+                        <i class="bi bi-filetype-csv"></i> Libro CSV</a>
                 </li>
                 <li th:if="${vista == 'libro'}">
-                    <a class="dropdown-item" th:href="@{/contabilidad/export/libro/xlsx(desde=${desde},hasta=${hasta})}">Libro Excel</a>
+                    <a class="dropdown-item" th:href="@{/contabilidad/export/libro/xlsx(desde=${desde},hasta=${hasta})}">
+                        <i class="bi bi-filetype-xlsx"></i> Libro Excel</a>
                 </li>
                 <li th:if="${vista == 'libro'}">
-                    <a class="dropdown-item" th:href="@{/contabilidad/export/libro/pdf(desde=${desde},hasta=${hasta})}">Libro PDF</a>
+                    <a class="dropdown-item" th:href="@{/contabilidad/export/libro/pdf(desde=${desde},hasta=${hasta})}">
+                        <i class="bi bi-filetype-pdf"></i> Libro PDF</a>
                 </li>
                 <li th:if="${vista == 'mensual'}">
-                    <a class="dropdown-item" th:href="@{/contabilidad/export/mensual/csv(desde=${desde},hasta=${hasta})}">Mensual CSV</a>
+                    <a class="dropdown-item" th:href="@{/contabilidad/export/mensual/csv(desde=${desde},hasta=${hasta})}">
+                        <i class="bi bi-filetype-csv"></i> Mensual CSV</a>
                 </li>
                 <li th:if="${vista == 'mensual'}">
-                    <a class="dropdown-item" th:href="@{/contabilidad/export/mensual/xlsx(desde=${desde},hasta=${hasta})}">Mensual Excel</a>
+                    <a class="dropdown-item" th:href="@{/contabilidad/export/mensual/xlsx(desde=${desde},hasta=${hasta})}">
+                        <i class="bi bi-filetype-xlsx"></i> Mensual Excel</a>
                 </li>
                 <li th:if="${vista == 'mensual'}">
-                    <a class="dropdown-item" th:href="@{/contabilidad/export/mensual/pdf(desde=${desde},hasta=${hasta})}">Mensual PDF</a>
+                    <a class="dropdown-item" th:href="@{/contabilidad/export/mensual/pdf(desde=${desde},hasta=${hasta})}">
+                        <i class="bi bi-filetype-pdf"></i> Mensual PDF</a>
                 </li>
                 <li th:if="${vista == 'apartados'}">
-                    <a class="dropdown-item" th:href="@{/contabilidad/export/apartados/csv(desde=${desde},hasta=${hasta})}">Apartados CSV</a>
+                    <a class="dropdown-item" th:href="@{/contabilidad/export/apartados/csv(desde=${desde},hasta=${hasta})}">
+                        <i class="bi bi-filetype-csv"></i> Apartados CSV</a>
                 </li>
                 <li th:if="${vista == 'apartados'}">
-                    <a class="dropdown-item" th:href="@{/contabilidad/export/apartados/xlsx(desde=${desde},hasta=${hasta})}">Apartados Excel</a>
+                    <a class="dropdown-item" th:href="@{/contabilidad/export/apartados/xlsx(desde=${desde},hasta=${hasta})}">
+                        <i class="bi bi-filetype-xlsx"></i> Apartados Excel</a>
                 </li>
                 <li th:if="${vista == 'apartados'}">
-                    <a class="dropdown-item" th:href="@{/contabilidad/export/apartados/pdf(desde=${desde},hasta=${hasta})}">Apartados PDF</a>
+                    <a class="dropdown-item" th:href="@{/contabilidad/export/apartados/pdf(desde=${desde},hasta=${hasta})}">
+                        <i class="bi bi-filetype-pdf"></i> Apartados PDF</a>
                 </li>
             </ul>
         </div>
@@ -145,7 +158,8 @@
                 </tr>
                 <tr th:if="${#lists.isEmpty(movimientos)}">
                     <td colspan="7" class="text-center text-muted py-4">
-                        No hay movimientos en el periodo seleccionado.
+                        <i class="bi bi-inbox" style="font-size: 2rem;"></i>
+                        <p class="mb-0 mt-2">No hay movimientos en el periodo seleccionado.</p>
                     </td>
                 </tr>
                 </tbody>
@@ -176,7 +190,10 @@
                         th:text="${#numbers.formatDecimal(r.saldo, 1, 2)} + ' EUR'"></td>
                 </tr>
                 <tr th:if="${#lists.isEmpty(resumen)}">
-                    <td colspan="4" class="text-center text-muted py-4">Sin datos.</td>
+                    <td colspan="4" class="text-center text-muted py-4">
+                        <i class="bi bi-inbox" style="font-size: 2rem;"></i>
+                        <p class="mb-0 mt-2">Sin datos en el periodo seleccionado.</p>
+                    </td>
                 </tr>
                 </tbody>
             </table>
@@ -208,7 +225,10 @@
                         th:text="${#numbers.formatDecimal(r.neto, 1, 2)} + ' EUR'"></td>
                 </tr>
                 <tr th:if="${#lists.isEmpty(resumen)}">
-                    <td colspan="4" class="text-center text-muted py-4">Sin datos.</td>
+                    <td colspan="4" class="text-center text-muted py-4">
+                        <i class="bi bi-inbox" style="font-size: 2rem;"></i>
+                        <p class="mb-0 mt-2">Sin datos en el periodo seleccionado.</p>
+                    </td>
                 </tr>
                 </tbody>
             </table>

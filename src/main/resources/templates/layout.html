@@ -53,6 +53,18 @@
             border-bottom: 1px solid #dee2e6;
         }
     </style>
+    <script defer>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.addEventListener('click', function (e) {
+                if (e.target && e.target.closest('.btn-close')) {
+                    const banner = document.getElementById('demo-banner');
+                    if (banner) {
+                        banner.style.setProperty('display', 'none', 'important');
+                    }
+                }
+            });
+        });
+    </script>
 </head>
 <body>
 
@@ -84,14 +96,13 @@
 
     <!-- Top-bar: banner a la izquierda, usuario y logout a la derecha -->
     <div class="top-bar d-flex justify-content-between align-items-center px-3 py-2">
-        <!-- Banner de demo -->
+        <!-- Banner de demo (sin style display:none) -->
         <div th:if="${demoActivada}" id="demo-banner"
              class="alert alert-warning mb-0 py-1 px-3 d-flex align-items-center">
             <i class="bi bi-exclamation-triangle me-1"></i>
             <strong>MODO DEMO</strong> — Te quedan
             <strong th:text="${demoDiasRestantes}" class="mx-1"></strong> días.
-            <button type="button" class="btn-close ms-2" aria-label="Cerrar"
-                    onclick="document.getElementById('demo-banner').style.display='none'; return false;"></button>
+            <button type="button" class="btn-close ms-2" aria-label="Cerrar"></button>
         </div>
 
         <!-- Usuario + cerrar sesión -->
@@ -111,15 +122,5 @@
     <script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
 </div>
 
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const btn = document.querySelector('#demo-banner .btn-close');
-        if (btn) {
-            btn.addEventListener('click', function () {
-                document.getElementById('demo-banner').style.display = 'none';
-            });
-        }
-    });
-</script>
 </body>
 </html>

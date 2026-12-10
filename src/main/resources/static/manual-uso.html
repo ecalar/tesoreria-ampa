@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Manual de uso - Tesorería AMPA</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2.5cm 2cm;
+        }
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            color: #222;
+            line-height: 1.7;
+            font-size: 11.5pt;
+        }
+        h1 {
+            color: #1e3a5f;
+            font-size: 1.6rem;
+            margin-top: 2.5rem;
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 0.3rem;
+        }
+        h2 {
+            color: #2c5282;
+            font-size: 1.2rem;
+            margin-top: 1.8rem;
+            margin-bottom: 0.6rem;
+        }
+        h3 {
+            color: #1e3a5f;
+            font-size: 1rem;
+            margin-top: 1.2rem;
+            margin-bottom: 0.4rem;
+        }
+        p {
+            margin: 0.6rem 0;
+            text-align: justify;
+        }
+        ul, ol {
+            margin: 0.6rem 0;
+            padding-left: 1.5rem;
+        }
+        li {
+            margin: 0.3rem 0;
+        }
+        .portada {
+            text-align: center;
+            padding: 8rem 0 6rem 0;
+            page-break-after: always;
+        }
+        .portada h1 {
+            font-size: 2.2rem;
+            border: none;
+            margin-bottom: 0.5rem;
+        }
+        .portada p {
+            font-size: 1.1rem;
+            color: #555;
+            text-align: center;
+        }
+        .indice {
+            page-break-after: always;
+        }
+        .indice ol {
+            font-size: 1rem;
+            line-height: 1.9;
+        }
+        .nota {
+            background: #f4f6f9;
+            border-left: 3px solid #2c5282;
+            padding: 0.6rem 0.9rem;
+            margin: 0.9rem 0;
+            font-size: 0.95rem;
+        }
+        .aviso {
+            background: #fdf6e3;
+            border-left: 3px solid #b58900;
+            padding: 0.6rem 0.9rem;
+            margin: 0.9rem 0;
+            font-size: 0.95rem;
+        }
+        .paso {
+            margin: 0.5rem 0 0.5rem 1.2rem;
+        }
+        .paso-num {
+            font-weight: bold;
+            color: #1e3a5f;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.9rem 0;
+            font-size: 0.95rem;
+        }
+        table th {
+            background: #eef2f7;
+            color: #1e3a5f;
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+            text-align: left;
+        }
+        table td {
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+        }
+        code {
+            background: #f1f5fa;
+            padding: 0.1rem 0.3rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+        .seccion {
+            page-break-before: always;
+        }
+        .pie {
+            margin-top: 3rem;
+            text-align: center;
+            color: #777;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="portada">
+    <h1>Tesorería AMPA</h1>
+    <p>Manual de uso</p>
+    <p style="margin-top: 4rem;">Versión 1.0 &middot; 2025</p>
+</div>
+
+<div class="indice">
+    <h1>Índice</h1>
+    <ol>
+        <li>Introducción</li>
+        <li>Pantalla de inicio</li>
+        <li>Socios</li>
+        <li>Extraescolares</li>
+        <li>Escuelas</li>
+        <li>Extras</li>
+        <li>Fotos</li>
+        <li>Gastos</li>
+        <li>Contabilidad</li>
+        <li>Ajustes</li>
+        <li>Cursos</li>
+        <li>Preguntas frecuentes</li>
+    </ol>
+</div>
+
+<div class="seccion">
+    <h1>1. Introducción</h1>
+
+    <p>
+        Tesorería AMPA es un programa para llevar la contabilidad y los asociados
+        de una AMPA. Permite controlar socios, actividades extraescolares, escuelas,
+        productos, fotos y gastos desde un mismo sitio.
+    </p>
+
+    <h2>Para qué sirve</h2>
+    <ul>
+        <li>Registrar a los socios y sus hijos (alumnos).</li>
+        <li>Gestionar las actividades extraescolares y sus pagos mensuales.</li>
+        <li>Controlar las fianzas de las extraescolares.</li>
+        <li>Organizar las escuelas de verano, navidad, etc.</li>
+        <li>Vender productos como sudaderas o camisetas.</li>
+        <li>Gestionar las campañas de fotos y los pedidos de cada alumno.</li>
+        <li>Registrar los gastos del AMPA y ver el balance general.</li>
+        <li>Exportar listados a Excel, CSV o PDF.</li>
+    </ul>
+
+    <h2>Cómo acceder</h2>
+    <p>
+        Abre el programa desde el acceso directo del escritorio. Introduce tu usuario
+        y contraseña, y pulsa el botón Entrar.
+    </p>
+
+    <div class="nota">
+        La primera vez que entres verás un aviso amarillo arriba que dice "MODO DEMO".
+        Es normal. Cuando el AMPA compre la versión completa, ese aviso desaparecerá.
+    </div>
+
+    <div class="aviso">
+        No compartas tu contraseña con nadie. Si necesitas cambiarla, ve a "Mi perfil"
+        en el menú lateral.
+    </div>
+</div>
+
+<div class="seccion">
+    <h1>2. Pantalla de inicio</h1>
+
+    <p>
+        Al entrar verás el Panel de control. Es la pantalla principal y te da un resumen
+        rápido de todo lo que está pasando en el AMPA.
+    </p>
+
+    <h2>Qué puedes ver</h2>
+
+    <h3>Tarjetas de resumen</h3>
+    <table>
+        <tr><th>Tarjeta</th><th>Qué muestra</th></tr>
+        <tr><td>Socios</td><td>Número total de socios y cuánto se ha recaudado en cuotas.</td></tr>
+        <tr><td>Ingresos</td><td>Total de dinero que ha entrado en el curso actual.</td></tr>
+        <tr><td>Gastos</td><td>Total de dinero que ha salido en el curso actual.</td></tr>
+        <tr><td>Saldo</td><td>Diferencia entre ingresos y gastos. Si es positivo, hay dinero disponible.</td></tr>
+    </table>
+
+    <h3>Accesos rápidos</h3>
+    <p>
+        Son atajos a las acciones más habituales: Nuevo socio, Nueva actividad,
+        Nuevo gasto y Contabilidad.
+    </p>
+
+    <h3>Resumen de actividades</h3>
+    <p>
+        Muestra cuántas extraescolares, escuelas y actividades extras hay creadas
+        en el curso actual.
+    </p>
+
+    <div class="nota">
+        Si el curso activo no aparece arriba, ve a Cursos en el menú lateral y crea
+        uno nuevo o abre uno existente.
+    </div>
+</div>
+
+<div class="seccion">
+    <h1>3. Socios</h1>
+
+    <p>
+        En este apartado se registran las familias asociadas al AMPA. Cada socio
+        puede tener varios hijos (alumnos), pero solo paga una cuota al año.
+    </p>
+
+    <h2>Registrar un nuevo socio</h2>
+    <div class="paso"><span class="paso-num">1.</span> Entra en Socios desde el menú lateral.</div>
+    <div class="paso"><span class="paso-num">2.</span> Pulsa el botón azul Nuevo socio.</div>
+    <div class="paso"><span class="paso-num">3.</span> Rellena los campos obligatorios (los que tienen un asterisco rojo): nombre, apellidos, DNI, email y método de pago.</div>
+    <div class="paso"><span class="paso-num">4.</span> Pulsa Crear socio.</div>
+
+    <p>
+        El método de pago (efectivo o transferencia) es importante para que la tesorera
+        sepa cómo ha pagado cada socio.
+    </p>
+
+    <h2>Añadir un alumno a un socio</h2>
+    <div class="paso"><span class="paso-num">1.</span> En el listado de socios, pulsa sobre el nombre del socio.</div>
+    <div class="paso"><span class="paso-num">2.</span> En la sección Alumnos/as, pulsa Añadir alumno.</div>
+    <div class="paso"><span class="paso-num">3.</span> Rellena los datos del alumno (nombre, apellidos, curso, alergias, contactos de emergencia...).</div>
+    <div class="paso"><span class="paso-num">4.</span> Pulsa Añadir alumno.</div>
+
+    <h2>Buscar y filtrar socios</h2>
+    <p>
+        En el listado de socios tienes una barra de filtros con:
+    </p>
+    <ul>
+        <li>Buscar: por nombre, apellidos o DNI.</li>
+        <li>Curso: para ver solo los socios con hijos en un curso concreto.</li>
+        <li>Método de pago: efectivo o transferencia.</li>
+    </ul>
+    <p>Pulsa Filtrar para aplicar los filtros.</p>
+
+    <h2>Exportar el listado o los totales</h2>
+    <p>
+        En la parte superior del listado tienes dos botones de exportación:
+    </p>
+    <ul>
+        <li>Exportar listado: descarga la lista de socios en CSV, Excel o PDF.</li>
+        <li>Exportar totales: descarga un resumen con el total recaudado y el desglose por método de pago.</li>
+    </ul>
+
+    <div class="aviso">
+        Si borras un socio, también se borrarán todos sus alumnos. Asegúrate antes de borrar.
+    </div>
+</div>
+
+<div class="seccion">
+    <h1>4. Extraescolares</h1>
+
+    <p>
+        Las extraescolares son actividades que se imparten de octubre a mayo.
+        Cada actividad tiene su propio precio, descuento para socios y fianza.
+    </p>
+
+    <h2>Crear una extraescolar</h2>
+    <div class="paso"><span class="paso-num">1.</span> Entra en Extraescolares desde el menú lateral.</div>
+    <div class="paso"><span class="paso-num">2.</span> Pulsa Nueva actividad.</div>
+    <div class="paso"><span class="paso-num">3.</span> Rellena el nombre, las fechas, los días de la semana, el horario y los precios (mes completo y medio mes).</div>
+    <div class="paso"><span class="paso-num">4.</span> Indica el descuento para socios (en porcentaje) y si la actividad tiene fianza.</div>
+    <div class="paso"><span class="paso-num">5.</span> Pulsa Crear actividad.</div>
+
+    <p>
+        La fianza es el importe de un mes completo. Se paga al inscribirse y sirve
+        para cubrir el último mes (mayo). Si el alumno se da de baja, se le devuelve
+        la fianza.
+    </p>
+
+    <h2>Inscribir un alumno</h2>
+    <div class="paso"><span class="paso-num">1.</span> Entra en la extraescolar (pulsa sobre su nombre en el listado).</div>
+    <div class="paso"><span class="paso-num">2.</span> Pulsa Inscribir alumno.</div>
+    <div class="paso"><span class="paso-num">3.</span> Selecciona el alumno y la modalidad (COMPLETO o MEDIO).</div>
+    <div class="paso"><span class="paso-num">4.</span> Pulsa Inscribir.</div>
+
+    <p>
+        Al inscribir, el programa registra automáticamente el pago del primer mes
+        y la fianza. Los meses siguientes (noviembre a mayo) los marcarás como pagados
+        mes a mes desde el detalle de la inscripción.
+    </p>
+
+    <h2>Registrar el pago de un mes</h2>
+    <div class="paso"><span class="paso-num">1.</span> Entra en la extraescolar y pulsa sobre el alumno.</div>
+    <div class="paso"><span class="paso-num">2.</span> En la tabla de Registro mensual, busca el mes que ha pagado.</div>
+    <div class="paso"><span class="paso-num">3.</span> Selecciona el método de pago y la fecha, y pulsa Pagar.</div>
+
+    <h2>Dar de baja a un alumno y devolver la fianza</h2>
+    <div class="paso"><span class="paso-num">1.</span> Entra en la inscripción del alumno.</div>
+    <div class="paso"><span class="paso-num">2.</span> Pulsa Dar de baja.</div>
+    <div class="paso"><span class="paso-num">3.</span> En la sección Fianza, marca Devuelta e indica la fecha y el método.</div>
+
+    <p>
+        Si no se devuelve la fianza, el programa marcará automáticamente mayo
+        como pagado (porque la fianza lo cubre).
+    </p>
+</div>
+
+<div class="seccion">
+    <h1>5. Escuelas</h1>
+
+    <p>
+        Las escuelas son como las extraescolares pero sin fianza y con un periodo
+        propio (por ejemplo, escuela de verano en julio o escuela de navidad en diciembre).
+    </p>
+
+    <h2>Crear una escuela</h2>
+    <div class="paso"><span class="paso-num">1.</span> Entra en Escuelas desde el menú lateral.</div>
+    <div class="paso"><span class="paso-num">2.</span> Pulsa Nueva escuela.</div>
+    <div class="paso"><span class="paso-num">3.</span> Rellena el nombre, las fechas, los días, el horario y los tres precios (completo, medio y por día).</div>
+    <div class="paso"><span class="paso-num">4.</span> Pulsa Crear escuela.</div>
+
+    <p>
+        En las escuelas el usuario elige la modalidad al inscribir: COMPLETO (mes entero),
+        MEDIO (medio mes) o POR_DIAS (solo algunos días). Por eso los tres precios
+        son obligatorios.
+    </p>
+
+    <h2>Inscribir un alumno en una escuela</h2>
+    <p>
+        Es igual que en extraescolares, pero al elegir la modalidad POR_DIAS se abre
+        un bloque donde indicas el número de días al mes (y opcionalmente qué días).
+    </p>
+
+    <h2>Registrar pagos mensuales</h2>
+    <p>
+        Funciona igual que en extraescolares: mes a mes, marcas cada pago como pagado
+        con su método y fecha.
+    </p>
+</div>
+
+<div class="seccion">
+    <h1>6. Extras</h1>
+
+    <p>
+        En Extras se gestionan dos tipos de cosas:
+    </p>
+    <ul>
+        <li>Productos: sudaderas, camisetas, chándals, etc.</li>
+        <li>Actividades puntuales: talleres, excursiones, meriendas, etc.</li>
+    </ul>
+
+    <h2>Productos (sudaderas, camisetas...)</h2>
+    <div class="paso"><span class="paso-num">1.</span> Entra en Extras &rarr; Productos.</div>
+    <div class="paso"><span class="paso-num">2.</span> Pulsa Nuevo producto y rellena el nombre, descripción y precio unitario.</div>
+    <div class="paso"><span class="paso-num">3.</span> Para vender, entra en el producto y pulsa Nuevo pedido. Selecciona el alumno, la cantidad, la talla y el método de pago.</div>
+
+    <h2>Actividades puntuales</h2>
+    <p>
+        Funcionan como las escuelas pero sin fianza. Se crean con un nombre, fechas
+        y un precio único (puede ser 0 si es gratuita).
+    </p>
+</div>
+
+<div class="seccion">
+    <h1>7. Fotos</h1>
+
+    <p>
+        El apartado de fotos sirve para organizar las campañas de fotos del colegio
+        (Navidad, fin de curso, etc.) y calcular los ingresos.
+    </p>
+
+    <h2>Crear una campaña de fotos</h2>
+    <div class="paso"><span class="paso-num">1.</span> Entra en Fotos y pulsa Nueva campaña.</div>
+    <div class="paso"><span class="paso-num">2.</span> Rellena el nombre, las fechas y los tres precios: lote, grupal e individual.</div>
+    <div class="paso"><span class="paso-num">3.</span> Indica el descuento para socios y pulsa Crear campaña.</div>
+
+    <h2>Registrar un pedido de fotos</h2>
+    <div class="paso"><span class="paso-num">1.</span> Entra en la campaña y pulsa Nuevo pedido.</div>
+    <div class="paso"><span class="paso-num">2.</span> Indica si el alumno es socio o no.</div>
+    <div class="paso"><span class="paso-num">3.</span> Busca el socio (o selecciona el alumno no socio) y elige al alumno.</div>
+    <div class="paso"><span class="paso-num">4.</span> Indica el número de lotes, grupales (con su curso) e individuales.</div>
+    <div class="paso"><span class="paso-num">5.</span> Si el alumno tiene hermanos en el centro, márcalos para que salgan en las fotos.</div>
+    <div class="paso"><span class="paso-num">6.</span> Selecciona el método de pago y pulsa Crear pedido.</div>
+
+    <h2>Exportar los listados de fotos</h2>
+    <p>
+        Desde el detalle de la campaña tienes dos exportaciones diferentes:
+    </p>
+    <ul>
+        <li>Exportar organizativo: listado para el fotógrafo (qué lotes, grupales e individuales quiere cada alumno, con los hermanos).</li>
+        <li>Exportar ingresos: listado para tesorería (importes, descuentos, totales).</li>
+    </ul>
+
+    <p>
+        Cuando termines la campaña, pulsa Cerrar para que no se puedan añadir más
+        pedidos. Si necesitas reabrirla, pulsa Reabrir.
+    </p>
+</div>
+
+<div class="seccion">
+    <h1>8. Gastos</h1>
+
+    <p>
+        Aquí se registran todos los gastos del AMPA: material, fotógrafo, regalos, etc.
+    </p>
+
+    <h2>Registrar un gasto</h2>
+    <div class="paso"><span class="paso-num">1.</span> Entra en Gastos y pulsa Nuevo gasto.</div>
+    <div class="paso"><span class="paso-num">2.</span> Rellena el concepto, la categoría, el proveedor, el importe base y la fecha.</div>
+    <div class="paso"><span class="paso-num">3.</span> Si el gasto tiene IVA, indica el porcentaje. Si no, déjalo en 0.</div>
+    <div class="paso"><span class="paso-num">4.</span> Adjunta la factura (PDF, JPG o PNG) si la tienes.</div>
+    <div class="paso"><span class="paso-num">5.</span> Pulsa Crear gasto.</div>
+
+    <h2>Categorías de gasto</h2>
+    <p>
+        Las categorías sirven para clasificar los gastos (Material, Fotógrafo, Regalos, etc.).
+        Puedes gestionarlas desde Ajustes &rarr; Categorías de gasto.
+    </p>
+
+    <h2>Exportar gastos</h2>
+    <p>
+        Desde el listado de gastos puedes exportar en CSV, Excel o PDF. También
+        puedes filtrar por categoría, fecha o proveedor antes de exportar.
+    </p>
+</div>
+
+<div class="seccion">
+    <h1>9. Contabilidad</h1>
+
+    <p>
+        En Contabilidad puedes ver el libro de caja, el resumen mensual y el balance
+        por apartado.
+    </p>
+
+    <h2>Libro de caja</h2>
+    <p>
+        Es una lista de todos los movimientos (ingresos y gastos) ordenados por fecha,
+        con el saldo acumulado. Puedes filtrar por fechas.
+    </p>
+
+    <h2>Resumen mensual</h2>
+    <p>
+        Muestra los ingresos, gastos y saldo de cada mes.
+    </p>
+
+    <h2>Balance por apartado</h2>
+    <p>
+        Muestra los ingresos, devoluciones y neto de cada apartado (Socios, Extraescolares,
+        Escuelas, Extras, Fotos, Gastos).
+    </p>
+
+    <h2>Exportar la contabilidad</h2>
+    <p>
+        Puedes exportar cualquiera de las tres vistas en CSV, Excel o PDF.
+    </p>
+</div>
+
+<div class="seccion">
+    <h1>10. Ajustes</h1>
+
+    <p>
+        En Ajustes se configura el programa: datos de la AMPA, cuotas, descuentos,
+        IVA, seguridad, categorías de gasto y backups.
+    </p>
+
+    <h2>Datos de la AMPA</h2>
+    <p>
+        Rellena el nombre, CIF, dirección, teléfono, email y cuenta bancaria de la AMPA.
+        Estos datos aparecerán en los listados exportados.
+    </p>
+
+    <h2>Cuotas y descuentos</h2>
+    <ul>
+        <li>Cuota anual de socio: importe que paga cada socio al año (por defecto 15 &euro;).</li>
+        <li>Descuento socio global: porcentaje que se aplica a los socios en las actividades (si la actividad no tiene un descuento propio).</li>
+    </ul>
+
+    <h2>IVA (opcional)</h2>
+    <p>
+        Si la AMPA aplica IVA en sus actividades, marca la casilla e indica el porcentaje.
+        Si no, déjalo desactivado.
+    </p>
+
+    <h2>Seguridad</h2>
+    <p>
+        Indica los minutos de inactividad antes de que se cierre la sesión automáticamente.
+    </p>
+
+    <h2>Categorías de gasto</h2>
+    <p>
+        Crea, edita o desactiva las categorías que aparecen al registrar un gasto.
+    </p>
+
+    <h2>Backups</h2>
+    <p>
+        Pulsa Generar backup ahora para crear una copia de seguridad de la base de datos
+        y las facturas. Los backups se guardan en <code>data/backups/</code>.
+    </p>
+
+    <div class="aviso">
+        Haz un backup al menos una vez a la semana y antes de cerrar el curso.
+        Así, si algo sale mal, podrás recuperar los datos.
+    </div>
+</div>
+
+<div class="seccion">
+    <h1>11. Cursos</h1>
+
+    <p>
+        Cada curso escolar (septiembre a junio) agrupa a los socios, actividades y gastos
+        de ese año.
+    </p>
+
+    <h2>Crear un curso</h2>
+    <div class="paso"><span class="paso-num">1.</span> Entra en Cursos desde el menú lateral.</div>
+    <div class="paso"><span class="paso-num">2.</span> Rellena el nombre (ej. 2025-2026), la fecha de inicio (septiembre) y la fecha de fin (junio).</div>
+    <div class="paso"><span class="paso-num">3.</span> Pulsa Crear.</div>
+
+    <h2>Cerrar un curso</h2>
+    <div class="paso"><span class="paso-num">1.</span> Entra en Cursos y localiza el curso que quieres cerrar.</div>
+    <div class="paso"><span class="paso-num">2.</span> Pulsa Cerrar curso.</div>
+    <div class="paso"><span class="paso-num">3.</span> El programa generará un backup automático y dejará el curso en modo solo lectura.</div>
+
+    <p>
+        Cierra el curso en junio, cuando terminen las actividades. Así evitarás modificar
+        datos de años anteriores por error.
+    </p>
+</div>
+
+<div class="seccion">
+    <h1>12. Preguntas frecuentes</h1>
+
+    <h3>He olvidado mi contraseña, ¿qué hago?</h3>
+    <p>
+        Pide al desarrollador que la resetee. Él tiene una página secreta para hacerlo
+        sin necesidad de saber la actual.
+    </p>
+
+    <h3>¿Cómo hago una copia de seguridad?</h3>
+    <p>
+        Ve a Ajustes &rarr; Backups y pulsa Generar backup ahora. El archivo se guarda
+        en <code>data/backups/</code>.
+    </p>
+
+    <h3>¿Puedo cambiar el precio de una actividad ya creada?</h3>
+    <p>
+        Sí, entra en la actividad y pulsa Editar. Los cambios se aplican a partir
+        de ese momento.
+    </p>
+
+    <h3>¿Qué pasa si borro un socio?</h3>
+    <p>
+        Se borran también todos sus alumnos y sus inscripciones. Asegúrate antes de borrar.
+    </p>
+
+    <h3>¿Cómo sé si un alumno ha pagado la fianza?</h3>
+    <p>
+        Entra en la inscripción del alumno. En la sección Fianza verás si está pagada,
+        pendiente o devuelta.
+    </p>
+
+    <h3>¿Puedo exportar los datos a Excel?</h3>
+    <p>
+        Sí, en casi todos los listados tienes un botón Exportar con opción CSV,
+        Excel y PDF.
+    </p>
+
+    <h3>¿Qué es el "MODO DEMO"?</h3>
+    <p>
+        Es un aviso que aparece cuando el programa está en periodo de prueba (7 días).
+        Cuando se compra la versión completa, el aviso desaparece.
+    </p>
+
+    <h3>¿Los datos se guardan en internet?</h3>
+    <p>
+        No. Todos los datos se guardan en el propio ordenador, en la carpeta <code>data/</code>.
+        Por eso es importante hacer backups periódicos.
+    </p>
+
+    <h3>¿Puedo usar el programa en varios ordenadores?</h3>
+    <p>
+        De momento no. Está pensado para instalarse en el ordenador de la tesorería.
+    </p>
+</div>
+
+<div class="pie">
+    Tesorería AMPA &middot; Manual de uso &middot; Versión 1.0 &middot; 2025
+</div>
+
+</body>
+</html>

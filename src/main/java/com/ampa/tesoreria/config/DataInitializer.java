@@ -15,7 +15,6 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Component
@@ -42,10 +41,7 @@ public class DataInitializer implements CommandLineRunner {
         inicializarAjustes();
         inicializarUsuarioAdmin();
         inicializarCategoriasGasto();
-
-
     }
-
 
     // ------------------------------------------------------------
     // 1. Curso escolar por defecto
@@ -76,29 +72,12 @@ public class DataInitializer implements CommandLineRunner {
     // 2. Ajustes por defecto
     // ------------------------------------------------------------
     private void inicializarAjustes() {
+        // Valores funcionales (imprescindibles para que el programa arranque)
         crearSiNoExiste(AjusteService.CUOTA_SOCIO,
                 "15.00", "Cuota anual de socio en euros");
 
         crearSiNoExiste(AjusteService.DESCUENTO_SOCIO_GLOBAL,
                 "0", "Porcentaje de descuento global para socios (0-100)");
-
-        crearSiNoExiste(AjusteService.DATOS_AMPA_NOMBRE,
-                "AMPA DEDU", "Nombre de la AMPA");
-
-        crearSiNoExiste(AjusteService.DATOS_AMPA_CIF,
-                "", "CIF de la AMPA");
-
-        crearSiNoExiste(AjusteService.DATOS_AMPA_DIRECCION,
-                "CEIP Maria Auxiliadora, Moron de la Frontera", "Direccion de la AMPA");
-
-        crearSiNoExiste(AjusteService.DATOS_AMPA_TELEFONO,
-                "", "Telefono de contacto");
-
-        crearSiNoExiste(AjusteService.DATOS_AMPA_EMAIL,
-                "ampadedu@gmail.com", "Email de contacto");
-
-        crearSiNoExiste(AjusteService.DATOS_AMPA_CUENTA,
-                "ES54 0049 1694 8023 1020 6055", "Cuenta bancaria para transferencias");
 
         crearSiNoExiste(AjusteService.IVA_ACTIVADO,
                 "false", "Si la AMPA aplica IVA en sus actividades");
@@ -108,6 +87,25 @@ public class DataInitializer implements CommandLineRunner {
 
         crearSiNoExiste(AjusteService.SESION_TIMEOUT_MINUTOS,
                 "30", "Minutos de inactividad antes de cerrar sesion");
+
+        // Datos de la AMPA: vacíos para que el usuario los rellene
+        crearSiNoExiste(AjusteService.DATOS_AMPA_NOMBRE,
+                "", "Nombre de la AMPA");
+
+        crearSiNoExiste(AjusteService.DATOS_AMPA_CIF,
+                "", "CIF de la AMPA");
+
+        crearSiNoExiste(AjusteService.DATOS_AMPA_DIRECCION,
+                "", "Direccion de la AMPA");
+
+        crearSiNoExiste(AjusteService.DATOS_AMPA_TELEFONO,
+                "", "Telefono de contacto");
+
+        crearSiNoExiste(AjusteService.DATOS_AMPA_EMAIL,
+                "", "Email de contacto");
+
+        crearSiNoExiste(AjusteService.DATOS_AMPA_CUENTA,
+                "", "Cuenta bancaria para transferencias");
     }
 
     private void crearSiNoExiste(String clave, String valor, String descripcion) {

@@ -15,19 +15,25 @@
     </div>
 
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>Gastos</h2>
-        <a th:href="@{/gastos/nuevo}" class="btn btn-primary">
+        <div>
+            <h2 class="mb-1">Gastos</h2>
+            <p class="text-muted mb-0">Registro de todos los gastos del AMPA.</p>
+        </div>
+        <a th:href="@{/gastos/nuevo}" class="btn btn-primary btn-lg">
             <i class="bi bi-plus-lg"></i> Nuevo gasto
         </a>
     </div>
 
+    <!-- Filtros -->
     <div class="card mb-3">
+        <div class="card-header"><i class="bi bi-funnel"></i> Filtrar gastos</div>
         <div class="card-body">
             <form th:action="@{/gastos}" method="get" class="row g-2 align-items-end">
                 <div class="col-md-3">
                     <label class="form-label">Buscar</label>
                     <input type="text" name="q" th:value="${q}" class="form-control"
                            placeholder="Concepto o proveedor">
+                    <small class="form-text text-muted">Busca por concepto o proveedor.</small>
                 </div>
                 <div class="col-md-3">
                     <label class="form-label">Categoría</label>
@@ -56,6 +62,7 @@
         </div>
     </div>
 
+    <!-- Totales -->
     <div class="row mb-3">
         <div class="col-md-3">
             <div class="card bg-light"><div class="card-body py-2">
@@ -84,19 +91,24 @@
         </div>
     </div>
 
+    <!-- Exportaciones -->
     <div class="mb-3">
         <div class="btn-group">
             <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
                 <i class="bi bi-download"></i> Exportar
             </button>
             <ul class="dropdown-menu">
-                <li><a class="dropdown-item" th:href="@{/gastos/export/csv(q=${q},categoriaId=${categoriaId},desde=${desde},hasta=${hasta})}">CSV</a></li>
-                <li><a class="dropdown-item" th:href="@{/gastos/export/xlsx(q=${q},categoriaId=${categoriaId},desde=${desde},hasta=${hasta})}">Excel</a></li>
-                <li><a class="dropdown-item" th:href="@{/gastos/export/pdf(q=${q},categoriaId=${categoriaId},desde=${desde},hasta=${hasta})}">PDF</a></li>
+                <li><a class="dropdown-item" th:href="@{/gastos/export/csv(q=${q},categoriaId=${categoriaId},desde=${desde},hasta=${hasta})}">
+                    <i class="bi bi-filetype-csv"></i> CSV</a></li>
+                <li><a class="dropdown-item" th:href="@{/gastos/export/xlsx(q=${q},categoriaId=${categoriaId},desde=${desde},hasta=${hasta})}">
+                    <i class="bi bi-filetype-xlsx"></i> Excel</a></li>
+                <li><a class="dropdown-item" th:href="@{/gastos/export/pdf(q=${q},categoriaId=${categoriaId},desde=${desde},hasta=${hasta})}">
+                    <i class="bi bi-filetype-pdf"></i> PDF</a></li>
             </ul>
         </div>
     </div>
 
+    <!-- Tabla -->
     <div class="card">
         <div class="table-responsive">
             <table class="table table-hover mb-0">
@@ -109,7 +121,7 @@
                     <th class="text-end">Importe</th>
                     <th>Método</th>
                     <th>Factura</th>
-                    <th></th>
+                    <th class="text-end">Acciones</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -128,27 +140,28 @@
                            th:href="@{'/gastos/' + ${g.id} + '/factura'}"
                            class="btn btn-sm btn-outline-secondary" target="_blank"
                            title="Ver factura">
-                            <i class="bi bi-file-earmark-text"></i>
+                            <i class="bi bi-file-earmark-text"></i> Ver
                         </a>
                         <span th:if="${g.rutaFactura == null}" class="text-muted">—</span>
                     </td>
                     <td class="text-end">
                         <a th:href="@{'/gastos/' + ${g.id} + '/editar'}"
                            class="btn btn-sm btn-outline-secondary">
-                            <i class="bi bi-pencil"></i>
+                            <i class="bi bi-pencil"></i> Editar
                         </a>
                         <form th:action="@{'/gastos/' + ${g.id} + '/borrar'}"
                               method="post" class="d-inline"
-                              onsubmit="return confirm('Borrar este gasto?');">
+                              onsubmit="return confirm('¿Borrar este gasto?');">
                             <button type="submit" class="btn btn-sm btn-outline-danger">
-                                <i class="bi bi-trash"></i>
+                                <i class="bi bi-trash"></i> Borrar
                             </button>
                         </form>
                     </td>
                 </tr>
                 <tr th:if="${#lists.isEmpty(gastos)}">
                     <td colspan="8" class="text-center text-muted py-4">
-                        No hay gastos que coincidan.
+                        <i class="bi bi-inbox" style="font-size: 2rem;"></i>
+                        <p class="mb-0 mt-2">No hay gastos que coincidan con los filtros.</p>
                     </td>
                 </tr>
                 </tbody>
@@ -156,8 +169,9 @@
         </div>
     </div>
 
+    <!-- Desglose por categoría -->
     <div class="card mt-3" th:if="${!porCategoria.isEmpty()}">
-        <div class="card-header">Desglose por categoría</div>
+        <div class="card-header"><i class="bi bi-pie-chart"></i> Desglose por categoría</div>
         <div class="card-body">
             <ul class="mb-0">
                 <li th:each="entry : ${porCategoria}">

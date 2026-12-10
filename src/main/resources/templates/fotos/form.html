@@ -11,7 +11,12 @@
     </div>
 
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 th:text="${editando} ? 'Editar campaña' : 'Nueva campaña de fotos'"></h2>
+        <div>
+            <h2 th:text="${editando} ? 'Editar campaña' : 'Nueva campaña de fotos'"></h2>
+            <p class="text-muted mb-0" th:if="${!editando}">
+                Rellena los datos de la campaña. Los campos con <span class="text-danger">*</span> son obligatorios.
+            </p>
+        </div>
         <a th:href="@{/fotos}" class="btn btn-outline-secondary">
             <i class="bi bi-arrow-left"></i> Volver
         </a>
@@ -21,62 +26,76 @@
           th:object="${form}" method="post" class="mt-4" style="max-width: 900px;">
 
         <div class="card mb-3">
-            <div class="card-header">Datos generales</div>
+            <div class="card-header"><i class="bi bi-info-circle"></i> Datos generales</div>
             <div class="card-body">
                 <div class="mb-3">
-                    <label class="form-label">Nombre *</label>
-                    <input type="text" th:field="*{nombre}" class="form-control" required>
+                    <label class="form-label">Nombre <span class="text-danger">*</span></label>
+                    <input type="text" th:field="*{nombre}" class="form-control" required
+                           placeholder="Ej: Fotos de Navidad 2025">
+                    <small class="form-text text-muted">Nombre que verán los socios al hacer el pedido.</small>
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Descripción</label>
-                    <textarea th:field="*{descripcion}" class="form-control" rows="2"></textarea>
+                    <textarea th:field="*{descripcion}" class="form-control" rows="2"
+                              placeholder="Ej: Campaña de fotos navideñas en el colegio"></textarea>
+                    <small class="form-text text-muted">Breve descripción de la campaña (opcional).</small>
                 </div>
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label class="form-label">Fecha inicio *</label>
+                        <label class="form-label">Fecha inicio <span class="text-danger">*</span></label>
                         <input type="date" th:field="*{fechaInicio}" class="form-control" required>
+                        <small class="form-text text-muted">Primer día para hacer pedidos.</small>
                     </div>
                     <div class="col-md-6 mb-3">
-                        <label class="form-label">Fecha fin *</label>
+                        <label class="form-label">Fecha fin <span class="text-danger">*</span></label>
                         <input type="date" th:field="*{fechaFin}" class="form-control" required>
+                        <small class="form-text text-muted">Último día para hacer pedidos.</small>
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="card mb-3">
-            <div class="card-header">Precios (por campaña)</div>
+            <div class="card-header"><i class="bi bi-cash-coin"></i> Precios (por campaña)</div>
             <div class="card-body">
                 <div class="row">
                     <div class="col-md-3 mb-3">
-                        <label class="form-label">Precio lote *</label>
+                        <label class="form-label">Precio lote <span class="text-danger">*</span></label>
                         <input type="number" step="0.01" min="0" th:field="*{precioLote}"
-                               class="form-control" required>
+                               class="form-control" required placeholder="0.00">
+                        <small class="form-text text-muted">Precio de cada lote.</small>
                     </div>
                     <div class="col-md-3 mb-3">
-                        <label class="form-label">Precio grupal *</label>
+                        <label class="form-label">Precio grupal <span class="text-danger">*</span></label>
                         <input type="number" step="0.01" min="0" th:field="*{precioGrupal}"
-                               class="form-control" required>
+                               class="form-control" required placeholder="0.00">
+                        <small class="form-text text-muted">Precio de cada foto grupal.</small>
                     </div>
                     <div class="col-md-3 mb-3">
-                        <label class="form-label">Precio individual *</label>
+                        <label class="form-label">Precio individual <span class="text-danger">*</span></label>
                         <input type="number" step="0.01" min="0" th:field="*{precioIndividual}"
-                               class="form-control" required>
+                               class="form-control" required placeholder="0.00">
+                        <small class="form-text text-muted">Precio de cada foto individual.</small>
                     </div>
                     <div class="col-md-3 mb-3">
                         <label class="form-label">Descuento socio (%)</label>
                         <input type="number" step="0.01" min="0" max="100"
-                               th:field="*{descuentoSocioPorcentaje}" class="form-control">
+                               th:field="*{descuentoSocioPorcentaje}" class="form-control" placeholder="0">
+                        <small class="form-text text-muted">Se aplica a socios.</small>
                     </div>
                 </div>
             </div>
         </div>
 
-        <button type="submit" class="btn btn-primary">
-            <i class="bi bi-save"></i>
-            <span th:text="${editando} ? 'Guardar cambios' : 'Crear campaña'"></span>
-        </button>
-        <a th:href="@{/fotos}" class="btn btn-outline-secondary">Cancelar</a>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-save"></i>
+                <span th:text="${editando} ? 'Guardar cambios' : 'Crear campaña'"></span>
+            </button>
+            <a th:href="@{/fotos}" class="btn btn-outline-secondary btn-lg">
+                <i class="bi bi-x-circle"></i> Cancelar
+            </a>
+        </div>
     </form>
 </div>
 </body>

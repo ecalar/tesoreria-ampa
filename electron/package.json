@@ -10,11 +10,15 @@
     "build:installer": "electron-builder --win nsis"
   },
   "build": {
+
     "appId": "com.ampa.tesoreria",
     "productName": "Tesorería AMPA",
     "directories": {
       "output": "dist"
     },
+    "asarUnpack": [
+      "main.js"
+    ],
     "files": [
       "main.js",
       "package.json"

@@ -1,0 +1,47 @@
+name: Build Windows Installer
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:  # Permite ejecutarlo manualmente desde la pestaña Actions
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Compilar backend Spring Boot
+        run: mvn clean package -DskipTests
+
+      - name: Instalar dependencias de Electron
+        working-directory: ./electron
+        run: npm install
+
+      - name: Generar Java Runtime con jlink
+        working-directory: ./electron
+        run: npm run build:runtime
+
+      - name: Generar instalador NSIS
+        working-directory: ./electron
+        run: npm run build:installer
+
+      - name: Subir instalador como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tesoreria-AMPA-Installer
+          path: electron/dist/*.exe
+          if-no-files-found: error

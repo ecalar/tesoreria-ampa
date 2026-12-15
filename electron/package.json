@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Tesorería AMPA - Aplicación de escritorio",
   "main": "main.js",
-  "author": "Tu Nombre",
+  "author": "Enrique Cala Rodriguez",
   "license": "MIT",
   "scripts": {
     "build:runtime": "jlink --add-modules java.se,jdk.crypto.ec --output runtime --strip-debug --no-man-pages --no-header-files --compress=2",

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesorería AMPA - Descarga</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f4f6f9;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+        header {
+            text-align: center;
+            padding: 3rem 0 2rem;
+        }
+        header h1 {
+            font-size: 2.2rem;
+            color: #1e3a5f;
+            margin-bottom: 0.5rem;
+        }
+        header p {
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+        .card {
+            background: #fff;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .card h2 {
+            color: #1e3a5f;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #e9ecef;
+            padding-bottom: 0.5rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border-radius: 0.4rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background 0.2s;
+        }
+        .btn-primary {
+            background: #1e3a5f;
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: #2c5282;
+        }
+        .btn-secondary {
+            background: #e9ecef;
+            color: #2c3e50;
+        }
+        .btn-secondary:hover {
+            background: #dee2e6;
+        }
+        .btn-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        .pasos {
+            list-style: none;
+            padding: 0;
+        }
+        .pasos li {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #f1f3f5;
+        }
+        .pasos li:last-child {
+            border-bottom: none;
+        }
+        .pasos li::before {
+            content: "✓";
+            color: #198754;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        .aviso {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            border-radius: 0.3rem;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+        footer {
+            text-align: center;
+            color: #6c757d;
+            font-size: 0.9rem;
+            padding: 2rem 0;
+        }
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.6rem; }
+            .btn-row { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Tesorería AMPA</h1>
+    <p>Programa de contabilidad para AMPA</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Descargar el programa</h2>
+        <p>
+            El programa está disponible para Windows 10 y 11.
+            El instalador incluye todo lo necesario: no hace falta instalar Java ni ningún otro programa.
+        </p>
+        <div class="btn-row">
+            <a class="btn btn-primary" href="https://github.com/ecalar/tesoreria-ampa/releases/latest/download/Tesoreria-AMPA-Setup.exe" target="_blank">
+                Descargar instalador (Windows)
+            </a>
+        </div>
+        <div class="aviso">
+            <strong>Nota:</strong> Si el navegador te avisa de que el archivo puede no ser seguro, es normal
+            porque el programa no tiene firma digital de pago. Puedes continuar con la descarga.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Manual de uso</h2>
+        <p>
+            Guía completa para usar el programa paso a paso: socios, extraescolares,
+            escuelas, fotos, gastos, contabilidad y ajustes.
+        </p>
+        <div class="btn-row">
+            <a class="btn btn-secondary" href="manual-uso.pdf" target="_blank">
+                Descargar manual (PDF)
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Cómo instalar</h2>
+        <ol class="pasos">
+            <li>Descarga el instalador.</li>
+            <li>Haz doble clic en el archivo descargado.</li>
+            <li>Sigue las instrucciones del asistente (siguiente, siguiente, instalar).</li>
+            <li>Al terminar, aparecerá un acceso directo en el escritorio llamado "Tesorería AMPA".</li>
+            <li>Haz doble clic en el acceso directo para abrir el programa.</li>
+            <li>Introduce el usuario <strong>admin</strong> y la contraseña <strong>admin</strong>.</li>
+            <li>Ve a <strong>Ajustes</strong> y rellena los datos de tu AMPA (nombre, CIF, cuenta bancaria...).</li>
+        </ol>
+    </div>
+
+    <div class="card">
+        <h2>Requisitos</h2>
+        <ul>
+            <li>Windows 10 o Windows 11</li>
+            <li>Espacio libre en disco: unos 200 MB</li>
+            <li>No hace falta conexión a internet para usar el programa</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>¿Dudas o problemas?</h2>
+        <p>
+            Si tienes cualquier problema al instalar o usar el programa, contacta con
+            el desarrollador:
+        </p>
+        <p style="margin-top: 0.5rem;">
+            <strong>Email:</strong> enriquecalar@gmail.com
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    Tesorería AMPA · Versión 1.0 · 2025
+</footer>
+
+</body>
+</html>
